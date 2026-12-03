@@ -132,7 +132,7 @@ src/
 
 ## 📄 License
 
-Copyright © 2023-2026 TubeSavely. All rights reserved.
+This project is licensed under the [MIT License](LICENSE).
 
 ### Video Formats and Downloads
 

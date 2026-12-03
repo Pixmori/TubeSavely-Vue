@@ -132,7 +132,7 @@ src/
 
 ## 📄 开源协议
 
-Copyright © 2023-2026 TubeSavely. All rights reserved.
+本项目采用 [MIT 许可证](LICENSE)。
 
 ### 视频格式与下载
 
