@@ -4,7 +4,7 @@
 
 # TubeSavely-Vue
 
-**TubeSavely 官方 Web 前端 — 基于 Vue 3 + TypeScript + Vite 构建的现代化响应式视频解析与下载平台**
+**TubeSavely 官方 Web 客户端 — 基于 Vue 3 + TypeScript + Vite 构建的免费跨平台音视频解析与下载工具**
 
 [English](./README.md) | 简体中文
 
@@ -12,7 +12,7 @@
 [![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?logo=vite)](https://vitejs.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css)](https://tailwindcss.com/)
-[![Website](https://img.shields.io/badge/Demo-Vercel-black?logo=vercel)](https://tube-savely-vue.vercel.app)
+[![Website](https://img.shields.io/badge/Demo-Vercel-black?logo=vercel)](https://tubesavely.com)
 [![Stars](https://img.shields.io/github/stars/Pixmori/TubeSavely-Vue?style=social)](https://github.com/Pixmori/TubeSavely-Vue)
 
 </div>
