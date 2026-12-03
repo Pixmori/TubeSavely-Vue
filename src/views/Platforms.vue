@@ -14,6 +14,24 @@
           </p>
         </div>
         
+        <section class="mb-10">
+          <h2 class="text-2xl font-semibold text-gray-800 dark:text-white mb-4">Video Downloaders</h2>
+          <p class="text-gray-600 dark:text-gray-300 mb-5">Go to a dedicated guide for the platforms you use most.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <router-link to="/youtube-video-downloader" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">YouTube Video Downloader</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">How to save supported YouTube videos</span>
+            </router-link>
+            <router-link to="/tiktok-video-downloader" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">TikTok Video Downloader</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">How to save supported TikTok videos</span>
+            </router-link>
+            <router-link to="/instagram-video-downloader" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">Instagram Video Downloader</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">How to save supported Reels and videos</span>
+            </router-link>
+          </div>
+        </section>
         <!-- 平台列表 -->
         <div class="space-y-8">
           <!-- 当前支持的平台 -->
