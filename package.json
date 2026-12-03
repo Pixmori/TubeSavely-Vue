@@ -14,7 +14,7 @@
     "dev": "vite",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
-    "build": "vue-tsc && vite build",
+    "build": "vue-tsc && vite build && node scripts/prerender-seo-pages.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
