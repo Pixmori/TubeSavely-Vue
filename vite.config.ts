@@ -20,7 +20,7 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api/v1': {
-        target: 'https://tubesavely-server.vercel.app',
+        target: 'https://api.tubesavely.com',
         changeOrigin: true,
         rewrite: (path) => path
       }
