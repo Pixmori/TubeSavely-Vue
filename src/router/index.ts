@@ -54,6 +54,36 @@ const router = createRouter({
       component: () => import('../views/Platforms.vue')
     },
     {
+      path: '/youtube-video-downloader',
+      name: 'youtube-video-downloader',
+      component: () => import('../views/PlatformLanding.vue'),
+      meta: {
+        platform: 'youtube',
+        title: 'YouTube Video Downloader - Free Online | TubeSavely',
+        description: 'Download supported YouTube videos for free with TubeSavely. Sign in, paste a public video link, and choose an available format.'
+      }
+    },
+    {
+      path: '/tiktok-video-downloader',
+      name: 'tiktok-video-downloader',
+      component: () => import('../views/PlatformLanding.vue'),
+      meta: {
+        platform: 'tiktok',
+        title: 'TikTok Video Downloader - Free Online | TubeSavely',
+        description: 'Download supported TikTok videos for free with TubeSavely. Paste a public video link, review available formats, and save your video.'
+      }
+    },
+    {
+      path: '/instagram-video-downloader',
+      name: 'instagram-video-downloader',
+      component: () => import('../views/PlatformLanding.vue'),
+      meta: {
+        platform: 'instagram',
+        title: 'Instagram Reels Video Downloader - Free | TubeSavely',
+        description: 'Download supported public Instagram Reels and videos for free with TubeSavely. Sign in and choose an available download format.'
+      }
+    },
+    {
       path: '/profile',
       name: 'profile',
       component: () => import('../views/Profile.vue'),
@@ -123,3 +153,12 @@ router.beforeEach(async (to, _, next) => {
 })
 
 export default router
+
+
+router.afterEach((to) => {
+  const title = typeof to.meta.title === 'string' ? to.meta.title : 'TubeSavely - Free Online Video Downloader'
+  const description = typeof to.meta.description === 'string'
+    ? to.meta.description
+    : 'Download supported videos from popular platforms with TubeSavely. Free video parsing and downloads with account sign-in.'
+  updateSeo({ title, description, canonicalPath: to.path })
+})
