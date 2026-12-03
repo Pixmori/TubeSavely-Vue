@@ -27,50 +27,10 @@
           </div>
         </div>
 
-        <!-- Credits Info -->
-        <div
-          class="bg-white/50 dark:bg-gray-800/50 p-6 rounded-xl border border-white/20 dark:border-gray-700/30 backdrop-blur-sm mb-8">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Credits History</h3>
-            <div class="flex items-center space-x-3">
-              <button @click="openRechargeDialog" class="btn-primary">
-                Recharge Credits
-              </button>
-              <RouterLink to="/credits-history" class="text-sm text-[#f32b2b] hover:underline">
-                View All
-              </RouterLink>
-            </div>
-          </div>
-          <div class="space-y-4">
-            <template v-if="isLoadingCredits">
-              <SkeletonLoader />
-            </template>
-            <div v-else v-for="credit in recentCreditsHistory" :key="credit.id"
-              class="flex items-center justify-between p-3 bg-white/30 dark:bg-gray-700/30 rounded-lg border border-white/10 dark:border-gray-600/30">
-              <div class="flex items-center space-x-4">
-                <div class="w-10 h-10 rounded-lg bg-[#f32b2b]/10 flex items-center justify-center flex-shrink-0">
-                  <Icon :icon="credit.credits >= 0 ? 'ri:add-line' : 'ri:subtract-line'" :class="[
-                    'w-5 h-5',
-                    credit.credits >= 0 ? 'text-green-500' : 'text-[#f32b2b]'
-                  ]" />
-                </div>
-                <div>
-                  <p class="text-gray-800 dark:text-white font-medium">{{ credit.action }}</p>
-                  <p class="text-gray-800 dark:text-white text-sm">{{ credit.description }}</p>
-                  <p class="text-sm text-gray-500 dark:text-gray-400">{{ formatDate(credit.created_at) }}</p>
-                </div>
-              </div>
-              <div class="text-right">
-                <p :class="[
-                  'text-lg font-semibold',
-                  credit.credits >= 0 ? 'text-green-600' : 'text-[#f32b2b]'
-                ]">
-                  {{ credit.credits >= 0 ? '+' : '' }}{{ credit.credits }}
-                </p>
-                <p class="text-sm text-gray-500 whitespace-nowrap">Balance: {{ userStore.getCredits() }}</p>
-              </div>
-            </div>
-          </div>
+        <!-- Free plan notice -->
+        <div class="bg-white/50 dark:bg-gray-800/50 p-6 rounded-xl border border-white/20 dark:border-gray-700/30 backdrop-blur-sm mb-8">
+          <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-2">Free downloads</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300">Video parsing and downloads are free. Sign in to keep your extraction history synced to your account.</p>
         </div>
 
         <!-- Profile Stats -->
@@ -143,7 +103,7 @@
     <EditProfileDialog :is-open="isEditProfileOpen" @close="closeEditProfile" @saved="handleProfileSaved" />
 
     <!-- Recharge Dialog -->
-    <RechargeDialog :is-open="isRechargeOpen" @close="closeRechargeDialog" @success="handleRechargeSuccess" />
+    
 
     <Footer />
   </div>
@@ -161,33 +121,16 @@ import Navigation from '../components/layout/Navigation.vue'
 import Footer from '../components/layout/Footer.vue'
 import UserAvatar from '../components/user/UserAvatar.vue'
 import EditProfileDialog from '../components/user/EditProfileDialog.vue'
-import RechargeDialog from '../components/user/RechargeDialog.vue'
 import SkeletonLoader from '../components/ui/SkeletonLoader.vue'
-import type { CreditBase } from '@/types/credits'
 import type { Video } from '@/types/video'
 
 const toastStore = useToastStore()
 const userStore = useUserStore()
 const videoStore = useVideoStore()
 const isEditProfileOpen = ref(false)
-const isRechargeOpen = ref(false)
 
-const recentCreditsHistory = ref<CreditBase[]>([])
 const recentVideoHistory = ref<Video[]>([])
-const isLoadingCredits = ref(true)
 const isLoadingVideos = ref(true)
-
-const getRecentCreditsHistory = async () => {
-  try {
-    isLoadingCredits.value = true
-    const result = await userStore.getCreditHistory(0, 1) // 只获取最近1条记录
-    recentCreditsHistory.value = result?.records!!
-  } catch (error) {
-    toastStore.showToast('Failed to load credits history', 'error')
-  } finally {
-    isLoadingCredits.value = false
-  }
-}
 
 const getRecentVideoHistory = async () => {
   try {
@@ -202,7 +145,6 @@ const getRecentVideoHistory = async () => {
 }
 
 onMounted(async () => {
-  await getRecentCreditsHistory()
   await getRecentVideoHistory()
 })
 
@@ -216,20 +158,6 @@ const closeEditProfile = () => {
 
 const handleProfileSaved = () => {
   // Refresh user data if needed
-}
-
-const openRechargeDialog = () => {
-  isRechargeOpen.value = true
-}
-
-const closeRechargeDialog = () => {
-  isRechargeOpen.value = false
-}
-
-const handleRechargeSuccess = async () => {
-  // Refresh user data to get updated credits
-  await userStore.fetchProfile()
-  toastStore.showToast('Credits recharged successfully!', 'success')
 }
 
 const formatDate = (date: string | undefined) => {
