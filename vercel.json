@@ -1,8 +1,8 @@
 {
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/youtube-video-downloader", "destination": "/youtube-video-downloader/index.html" },
+    { "source": "/tiktok-video-downloader", "destination": "/tiktok-video-downloader/index.html" },
+    { "source": "/instagram-video-downloader", "destination": "/instagram-video-downloader/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
