@@ -1,8 +1,8 @@
 {
-  "name": "tubesavely-vue",
+  "name": "tubesavely-web",
   "private": true,
   "version": "1.0.0",
-  "description": "TubeSavely Web Frontend - Modern web client built with Vue 3, Vite, and Tailwind CSS",
+  "description": "TubeSavely Web - Responsive web client built with Vue 3, Vite, and Tailwind CSS",
   "repository": {
     "type": "git",
     "url": "https://github.com/Pixmori/TubeSavely-Vue.git"
