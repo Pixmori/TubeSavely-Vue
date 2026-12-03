@@ -30,6 +30,18 @@
               <span class="font-semibold text-gray-800 dark:text-white">Instagram Video Downloader</span>
               <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">How to save supported Reels and videos</span>
             </router-link>
+            <router-link to="/download-youtube-video" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">Download YouTube Video</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">Save a YouTube video as MP4, in HD when available</span>
+            </router-link>
+            <router-link to="/tiktok-no-watermark" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">TikTok No Watermark Downloader</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">Check the formats available for a TikTok video first</span>
+            </router-link>
+            <router-link to="/youtube-shipin-xiazai" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">YouTube视频下载</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">免费在线下载 YouTube 视频，支持 MP4</span>
+            </router-link>
           </div>
         </section>
         <!-- 平台列表 -->

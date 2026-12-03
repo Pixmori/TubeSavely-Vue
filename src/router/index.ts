@@ -85,6 +85,36 @@ const router = createRouter({
       }
     },
     {
+      path: '/download-youtube-video',
+      name: 'download-youtube-video',
+      component: () => import('../views/PlatformLanding.vue'),
+      meta: {
+        platform: 'download-youtube-video',
+        title: 'Download YouTube Video - Free Online MP4 Downloader | TubeSavely',
+        description: 'Download YouTube videos for free with TubeSavely. Paste a public YouTube link, sign in, and choose an available MP4 format — no software to install.'
+      }
+    },
+    {
+      path: '/tiktok-no-watermark',
+      name: 'tiktok-no-watermark',
+      component: () => import('../views/PlatformLanding.vue'),
+      meta: {
+        platform: 'tiktok-no-watermark',
+        title: 'TikTok No Watermark Downloader - Free Online | TubeSavely',
+        description: 'Download TikTok videos and check the formats available with TubeSavely. Paste a public TikTok link, sign in, and review the formats returned — watermark-free results depend on the source formats.'
+      }
+    },
+    {
+      path: '/youtube-shipin-xiazai',
+      name: 'youtube-shipin-xiazai',
+      component: () => import('../views/PlatformLanding.vue'),
+      meta: {
+        platform: 'youtube-zh',
+        title: 'YouTube视频下载 - 免费在线下载 | TubeSavely',
+        description: '免费在线下载 YouTube 视频，粘贴公开视频链接，登录后选择可用格式保存。无需安装软件，支持 MP4。'
+      }
+    },
+    {
       path: '/profile',
       name: 'profile',
       component: () => import('../views/Profile.vue'),

@@ -3,6 +3,9 @@
     { "source": "/youtube-video-downloader", "destination": "/youtube-video-downloader/index.html" },
     { "source": "/tiktok-video-downloader", "destination": "/tiktok-video-downloader/index.html" },
     { "source": "/instagram-video-downloader", "destination": "/instagram-video-downloader/index.html" },
+    { "source": "/download-youtube-video", "destination": "/download-youtube-video/index.html" },
+    { "source": "/tiktok-no-watermark", "destination": "/tiktok-no-watermark/index.html" },
+    { "source": "/youtube-shipin-xiazai", "destination": "/youtube-shipin-xiazai/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
