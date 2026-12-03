@@ -61,7 +61,7 @@ TubeSavely consists of three projects for parsing and downloading media across p
 
 ### 🛠️ Prerequisites
 - Node.js 20.x or later
-- pnpm 8.x or later
+- pnpm 12.8.1
 - Access to a [TubeSavely-Server](https://github.com/Pixmori/TubeSavely-Server) API
 
 ### 💻 Run Locally
