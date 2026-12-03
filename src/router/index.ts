@@ -9,7 +9,7 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: Home,
-      meta: { requiresAuth: false }
+      meta: { requiresAuth: true }
     },
     {
       path: '/about',
@@ -81,11 +81,8 @@ const router = createRouter({
     },
     {
       path: '/payment/result',
-      name: 'payment-result',
-      component: () => import('../views/PaymentResult.vue'),
-      meta: {
-        requiresAuth: true
-      }
+      redirect: '/',
+      meta: { requiresAuth: true }
     },
     {
       path: '/auth/oauth/:provider/callback',
