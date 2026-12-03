@@ -4,7 +4,7 @@
 
 # TubeSavely-Vue
 
-**The official TubeSavely web client for responsive video parsing and downloads, built with Vue 3, TypeScript, and Vite.**
+**The official TubeSavely web client for free, responsive multi-platform media parsing and downloads, built with Vue 3, TypeScript, and Vite.**
 
 English | [简体中文](./README.zh-CN.md)
 
@@ -12,7 +12,7 @@ English | [简体中文](./README.zh-CN.md)
 [![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?logo=vite)](https://vitejs.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css)](https://tailwindcss.com/)
-[![Website](https://img.shields.io/badge/Demo-Vercel-black?logo=vercel)](https://tube-savely-vue.vercel.app)
+[![Website](https://img.shields.io/badge/Demo-Vercel-black?logo=vercel)](https://tubesavely.com)
 [![Stars](https://img.shields.io/github/stars/Pixmori/TubeSavely-Vue?style=social)](https://github.com/Pixmori/TubeSavely-Vue)
 
 </div>
@@ -40,7 +40,8 @@ TubeSavely consists of three projects for parsing and downloading media across p
 - 🔗 **Multi-platform parsing**. Paste a video URL to find available audio, video, and resolution options.
 - 📥 **Flexible downloads**. Choose HD video (1080p, 2K, or 4K) or extract audio only.
 - 👤 **Accounts and authentication**. Register, sign in with JWT or OAuth, and manage your profile.
-- 💎 **Credits and payments**. Manage your balance and view top-up orders and download history.
+- 🆓 **Free to use**. No credits, paid plans, or checkout flow for media parsing and downloads.
+- 🗂️ **Download history**. Sign in to keep your activity associated with your account.
 - 🌓 **Responsive themes**. Switch between light and dark modes on mobile and desktop.
 
 ---
@@ -138,6 +139,6 @@ This project is licensed under the [MIT License](LICENSE).
 
 Format options combine alternate URLs with the same quality, bitrate, and codec. Four options are shown by default. Use **Show all** and **Show fewer** to expand or collapse the list. Unknown resolutions appear as **Original**, and TikTok posts without captions use the creator's name as the title.
 
-Downloads use the Python backend's authenticated streaming endpoint with the original URL and the parsed format ID. A download uses the credits already charged for a successful parse. The client handles JSON and HTML error responses separately from media files.
+Downloads use the Python backend's authenticated streaming endpoint with the original URL and the parsed format ID. Parsing and downloads are free; no credit deduction is required. The client handles JSON and HTML error responses separately from media files.
 
 Local checks include `pnpm run typecheck`, `pnpm run test`, and `pnpm run build`.
