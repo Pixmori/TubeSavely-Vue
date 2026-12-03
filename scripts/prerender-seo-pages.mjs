@@ -78,12 +78,12 @@ const upsertMeta = (html, selector, tag) => {
 for (const page of pages) {
   const canonical = 'https://tubesavely.com/' + page.slug
   let html = template.replace(/<title>[\s\S]*?<\/title>/i, '<title>' + escapeHtml(page.title) + '</title>')
-  html = upsertMeta(html, 'name=["']description["']', '<meta name="description" content="' + escapeHtml(page.description) + '" />')
-  html = upsertMeta(html, 'property=["']og:title["']', '<meta property="og:title" content="' + escapeHtml(page.title) + '" />')
-  html = upsertMeta(html, 'property=["']og:description["']', '<meta property="og:description" content="' + escapeHtml(page.description) + '" />')
-  html = upsertMeta(html, 'name=["']twitter:card["']', '<meta name="twitter:card" content="summary" />')
-  html = upsertMeta(html, 'name=["']twitter:title["']', '<meta name="twitter:title" content="' + escapeHtml(page.title) + '" />')
-  html = upsertMeta(html, 'name=["']twitter:description["']', '<meta name="twitter:description" content="' + escapeHtml(page.description) + '" />')
+  html = upsertMeta(html, "name=[\"\']description[\"\']", '<meta name="description" content="' + escapeHtml(page.description) + '" />')
+  html = upsertMeta(html, "property=[\"\']og:title[\"\']", '<meta property="og:title" content="' + escapeHtml(page.title) + '" />')
+  html = upsertMeta(html, "property=[\"\']og:description[\"\']", '<meta property="og:description" content="' + escapeHtml(page.description) + '" />')
+  html = upsertMeta(html, "name=[\"\']twitter:card[\"\']", '<meta name="twitter:card" content="summary" />')
+  html = upsertMeta(html, "name=[\"\']twitter:title[\"\']", '<meta name="twitter:title" content="' + escapeHtml(page.title) + '" />')
+  html = upsertMeta(html, "name=[\"\']twitter:description[\"\']", '<meta name="twitter:description" content="' + escapeHtml(page.description) + '" />')
   html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, '<link rel="canonical" href="' + canonical + '" />')
 
   const schema = {
