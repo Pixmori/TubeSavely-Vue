@@ -368,6 +368,7 @@ import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { Icon } from '@iconify/vue'
 import { useVideoStore } from '../stores/video'
 import { useUserStore } from '../stores/user'
+import { useRouter } from 'vue-router'
 import type { VideoFormat } from '../types/video'
 import { isValidUrl, extractDouyinUrl } from '../utils/url'
 import { formatBytes } from '../utils/format'
@@ -380,6 +381,7 @@ import Footer from '../components/layout/Footer.vue'
 
 const videoStore = useVideoStore()
 const userStore = useUserStore()
+const router = useRouter()
 
 // 添加格式化时长的函数
 const formatDuration = (duration: string) => {
@@ -457,6 +459,10 @@ const selectFormat = (format: VideoFormat) => {
 
 // 修改 handleParse 方法
 const handleParse = async () => {
+  if (!userStore.isLoggedIn) {
+    await router.push({ path: '/login', query: { redirect: router.currentRoute.value.fullPath } })
+    return
+  }
   if (videoStore.videoUrl) {
 
     let url = videoStore.videoUrl
