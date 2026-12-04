@@ -23,7 +23,7 @@
         <h1 class="text-4xl lg:text-5xl font-bold mb-2 lg:mb-3 text-gray-800 dark:text-white">
           TubeSavely
         </h1>
-        <p class="text-base lg:text-lg text-gray-600 dark:text-gray-300">Download videos in your preferred format</p>
+        <p class="text-base lg:text-lg text-gray-600 dark:text-gray-300">{{ t('Download videos in your preferred format') }}</p>
       </div>
 
       <!-- Main Input Section -->
@@ -40,7 +40,7 @@
                   <div class="flex items-center gap-1">
                     <Icon :icon="selectedOption.icon"
                       class="w-4 h-4 text-gray-600 dark:text-gray-300 group-hover:text-[#f32b2b] transition-colors" />
-                    <span class="text-xs font-medium text-gray-700 dark:text-gray-200">{{ selectedOption.label }}</span>
+                    <span class="text-xs font-medium text-gray-700 dark:text-gray-200">{{ t(selectedOption.label) }}</span>
                   </div>
                   <Icon :icon="isFormatMenuOpen ? 'ri:arrow-up-s-line' : 'ri:arrow-down-s-line'"
                     class="w-4 h-4 text-gray-400 dark:text-gray-500" />
@@ -60,31 +60,31 @@
                     : 'text-gray-700 dark:text-gray-200'
                 ]">
                       <Icon :icon="option.icon" class="w-4 h-4" />
-                      <span class="text-xs font-medium">{{ option.label }}</span>
+                      <span class="text-xs font-medium">{{ t(option.label) }}</span>
                     </button>
                   </div>
                 </Transition>
               </div>
 
-              <input v-model="videoStore.videoUrl" type="text" placeholder="Paste video URL here..."
+              <input v-model="videoStore.videoUrl" type="text" :placeholder="t('Paste video URL here...')"
                 :disabled="videoStore.isLoading || isBusy"
                 class="flex-1 form-input bg-white dark:bg-gray-800 text-gray-800 dark:text-white pr-[120px]" />
               <div class="absolute right-2 flex items-center space-x-2">
-                <button v-if="videoStore.videoUrl" @click="videoStore.setVideoUrl('')"
+                <button v-if="videoStore.videoUrl" @click="videoStore.setVideoUrl('')" :aria-label="t('Clear video URL')"
                   class="p-2 hover:bg-[#f32b2b]/5 dark:hover:bg-[#f32b2b]/10 rounded-full transition-all duration-300 group">
                   <Icon :icon="clearIcon" class="w-5 h-5 text-gray-400 dark:text-gray-500 group-hover:text-[#f32b2b]" />
                 </button>
                 <button v-if="!videoStore.videoUrl" @click="handlePaste"
                   class="flex items-center gap-1.5 px-3 py-1.5 bg-[#f32b2b]/5 dark:bg-[#f32b2b]/10 hover:bg-[#f32b2b]/10 dark:hover:bg-[#f32b2b]/20 text-[#f32b2b] rounded-lg transition-colors">
                   <Icon :icon="pasteIcon" class="w-4 h-4" />
-                  <span class="text-sm font-medium">Paste</span>
+                  <span class="text-sm font-medium">{{ t('Paste') }}</span>
                 </button>
                 <button v-else @click="handleParse" :disabled="videoStore.isLoading || isBusy"
                   class="flex items-center gap-1.5 px-3 py-1.5 bg-[#f32b2b]/5 dark:bg-[#f32b2b]/10 hover:bg-[#f32b2b]/10 dark:hover:bg-[#f32b2b]/20 text-[#f32b2b] rounded-lg transition-colors disabled:opacity-50">
                   <Icon v-if="!videoStore.isLoading" :icon="parseIcon" class="w-4 h-4" />
                   <div v-else class="w-4 h-4 border-2 border-[#f32b2b]/30 border-t-[#f32b2b] rounded-full animate-spin">
                   </div>
-                  <span class="text-sm font-medium">{{ videoStore.isLoading ? 'Parsing...' : 'Parse' }}</span>
+                  <span class="text-sm font-medium">{{ videoStore.isLoading ? t('Parsing...') : t('Parse') }}</span>
                 </button>
               </div>
             </div>
@@ -100,7 +100,7 @@
                   <div
                     class="absolute -inset-2 bg-gradient-to-r from-[#f32b2b]/20 to-[#ff4b4b]/20 rounded-xl blur-xl group-hover:blur-2xl transition-all">
                   </div>
-                  <img :src="videoStore.videoInfo.thumbnail" alt="Video thumbnail"
+                  <img :src="videoStore.videoInfo.thumbnail" :alt="t('Video thumbnail')"
                     class="relative w-32 h-32 object-cover rounded-lg shadow-md group-hover:shadow-xl transition-all" />
                 </div>
                 <div class="flex-1 min-w-0">
@@ -113,7 +113,7 @@
                   </div>
                   <div class="flex items-center gap-2 mt-1">
                     <Icon icon="ri:video-line" class="w-4 h-4 text-[#f32b2b]" />
-                    <p class="text-sm text-gray-600 dark:text-gray-300">Available in multiple formats</p>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">{{ t('Available in multiple formats') }}</p>
                   </div>
                   <div v-if="videoStore.videoInfo.description" class="mt-3 text-sm text-gray-600 dark:text-gray-300 line-clamp-2">
                     {{ videoStore.videoInfo.description }}
@@ -122,12 +122,12 @@
                     <div class="flex items-center gap-2">
                       <Icon icon="ri:eye-line" class="w-4 h-4 text-[#f32b2b]" />
                       <span class="text-sm text-gray-600 dark:text-gray-300">{{
-                    formatNumber(videoStore.videoInfo.view_count || '0') }} views</span>
+                    formatNumber(videoStore.videoInfo.view_count || '0') }} {{ t('views') }}</span>
                     </div>
                     <div class="flex items-center gap-2">
                       <Icon icon="ri:thumb-up-line" class="w-4 h-4 text-[#f32b2b]" />
                       <span class="text-sm text-gray-600 dark:text-gray-300">{{
-                  formatNumber(videoStore.videoInfo.like_count || '0') }} likes</span>
+                  formatNumber(videoStore.videoInfo.like_count || '0') }} {{ t('likes') }}</span>
                     </div>
                   </div>
                 </div>
@@ -137,7 +137,7 @@
               <div class="mt-6 lg:mt-8 space-y-3 lg:space-y-4">
                 <div class="flex items-center gap-2">
                   <Icon icon="ri:download-cloud-line" class="w-4 h-4 text-[#f32b2b]" />
-                  <p class="text-sm font-medium text-gray-700 dark:text-gray-200">Available Formats:</p>
+                  <p class="text-sm font-medium text-gray-700 dark:text-gray-200">{{ t('Available Formats:') }}</p>
                 </div>
                 <div id="video-format-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <button v-for="format in visibleFormats" :key="format.format_id" @click="selectFormat(format)"
@@ -151,14 +151,14 @@
                 ]">
                     <div class="flex flex-col items-start gap-1">
                       <div class="flex items-center justify-between w-full">
-                        <span class="font-semibold">{{ format.label || format.format_note || 'Original' }}</span>
+                        <span class="font-semibold">{{ t(format.label || format.format_note || 'Original') }}</span>
                         <span class="text-xs opacity-75">{{ format.ext.toUpperCase() }}</span>
                       </div>
                       <div class="flex flex-col text-xs opacity-75 text-left">
-                        <span v-if="format.width && format.height">Resolution: {{ format.width }}x{{ format.height }}</span>
-                        <span v-if="format.vcodec || format.acodec">Codec: {{ format.vcodec !== 'none' ? format.vcodec : format.acodec }}</span>
-                        <span v-if="format.filesize">Size: {{ (format.filesize / 1024 / 1024).toFixed(1) }} MB</span>
-                        <span v-if="format.tbr">Bitrate: {{ (format.tbr / 1000).toFixed(1) }} Mbps</span>
+                        <span v-if="format.width && format.height">{{ t('Resolution:') }} {{ format.width }}x{{ format.height }}</span>
+                        <span v-if="format.vcodec || format.acodec">{{ t('Codec:') }} {{ format.vcodec !== 'none' ? format.vcodec : format.acodec }}</span>
+                        <span v-if="format.filesize">{{ t('Size:') }} {{ (format.filesize / 1024 / 1024).toFixed(1) }} MB</span>
+                        <span v-if="format.tbr">{{ t('Bitrate:') }} {{ (format.tbr / 1000).toFixed(1) }} Mbps</span>
                       </div>
                     </div>
                   </button>
@@ -167,7 +167,7 @@
                   :aria-expanded="showAllFormats" aria-controls="video-format-options"
                   class="text-sm font-medium text-[#f32b2b] hover:underline"
                   @click="showAllFormats = !showAllFormats">
-                  {{ showAllFormats ? 'Show fewer' : `Show all ${filteredFormats.length} formats` }}
+                  {{ showAllFormats ? t('Show fewer') : t('Show all {0} formats', filteredFormats.length) }}
                 </button>
               </div>
             </div>
@@ -189,14 +189,14 @@
               <div class="flex items-center justify-between text-xs sm:text-sm text-gray-700 dark:text-gray-200 font-medium">
                 <div class="flex items-center gap-2">
                   <div class="w-4 h-4 border-2 border-[#f32b2b]/30 border-t-[#f32b2b] rounded-full animate-spin"></div>
-                  <span>{{ videoStore.downloadStatus === 'preparing' ? 'Preparing video stream...' : 'Downloading video...' }}</span>
+                  <span>{{ videoStore.downloadStatus === 'preparing' ? t('Preparing video stream...') : t('Downloading video...') }}</span>
                 </div>
                 <div class="flex items-center gap-2">
                   <span v-if="videoStore.downloadTotal > 0" class="text-xs opacity-75 font-mono">
                     {{ formatBytes(videoStore.downloadLoaded) }} / {{ formatBytes(videoStore.downloadTotal) }}
                   </span>
                   <span v-else-if="videoStore.downloadLoaded > 0" class="text-xs opacity-75 font-mono">
-                    {{ formatBytes(videoStore.downloadLoaded) }} transferred
+                    {{ t('{0} transferred', formatBytes(videoStore.downloadLoaded)) }}
                   </span>
                   <span class="font-bold text-[#f32b2b] font-mono text-sm">
                     {{ videoStore.downloadProgress }}%
@@ -206,7 +206,7 @@
                     class="ml-1 px-2 py-1 rounded-md border border-[#f32b2b]/30 text-[#f32b2b] hover:bg-[#f32b2b]/10 transition-colors"
                     @click="videoStore.cancelDownload"
                   >
-                    Cancel
+                    {{ t('Cancel') }}
                   </button>
                 </div>
               </div>
@@ -223,7 +223,7 @@
 
               <div class="flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400">
                 <span>{{ selectedFormat?.format_note || `${selectedFormat?.height || 720}p` }} · {{ selectedFormat?.ext?.toUpperCase() }}</span>
-                <span>The file will be saved automatically once transfer finishes</span>
+                <span>{{ t('The file will be saved automatically once transfer finishes') }}</span>
               </div>
             </div>
           </Transition>
@@ -258,13 +258,13 @@
               <!-- Case 1: Preparing -->
               <template v-if="videoStore.downloadStatus === 'preparing'">
                 <div class="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                <span>Preparing download...</span>
+                <span>{{ t('Preparing download...') }}</span>
               </template>
 
               <!-- Case 2: Downloading with Progress -->
               <template v-else-if="videoStore.downloadStatus === 'downloading'">
                 <Icon icon="ri:download-2-line" class="w-5 h-5 animate-bounce" />
-                <span class="font-semibold">Downloading... {{ videoStore.downloadProgress }}%</span>
+                <span class="font-semibold">{{ t('Downloading...') }} {{ videoStore.downloadProgress }}%</span>
                 <span v-if="videoStore.downloadTotal > 0" class="text-xs opacity-85 font-mono hidden sm:inline">
                   ({{ formatBytes(videoStore.downloadLoaded) }} / {{ formatBytes(videoStore.downloadTotal) }})
                 </span>
@@ -276,37 +276,37 @@
               <!-- Case 3: Completed Success -->
               <template v-else-if="videoStore.downloadStatus === 'completed'">
                 <Icon icon="ri:checkbox-circle-fill" class="w-5 h-5 text-emerald-200" />
-                <span class="font-semibold">Downloaded Successfully!</span>
+                <span class="font-semibold">{{ t('Downloaded Successfully!') }}</span>
               </template>
 
               <!-- Case 4: Failed -->
               <template v-else-if="videoStore.downloadStatus === 'failed'">
                 <Icon icon="ri:error-warning-fill" class="w-5 h-5 text-amber-200" />
-                <span>Download Failed — Click to Retry</span>
+                <span>{{ t('Download Failed — Click to Retry') }}</span>
               </template>
 
               <!-- Case 5: Parsing in progress -->
               <template v-else-if="videoStore.isLoading">
                 <div class="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                <span>Parsing Video...</span>
+                <span>{{ t('Parsing Video...') }}</span>
               </template>
 
               <!-- Case 6: URL entered but not parsed -->
               <template v-else-if="videoStore.videoUrl && !videoStore.videoInfo">
                 <Icon icon="ri:search-line" class="w-5 h-5" />
-                <span>Parse Video</span>
+                <span>{{ t('Parse Video') }}</span>
               </template>
 
               <!-- Case 7: Parsed, but no format selected -->
               <template v-else-if="videoStore.videoInfo && !selectedFormat">
                 <Icon icon="ri:file-list-3-line" class="w-5 h-5" />
-                <span>Select a Format</span>
+                <span>{{ t('Select a Format') }}</span>
               </template>
 
               <!-- Case 8: Ready to Download -->
               <template v-else-if="selectedFormat">
                 <Icon icon="ri:download-cloud-2-line" class="w-5 h-5 group-hover:translate-y-0.5 transition-transform" />
-                <span>Download {{ selectedFormat.label || `${selectedFormat.height || 720}p ${selectedFormat.ext.toUpperCase()}` }}</span>
+                <span>{{ t('Download {0}', t(selectedFormat.label || `${selectedFormat.height || 720}p ${selectedFormat.ext.toUpperCase()}`)) }}</span>
                 <span v-if="selectedFormat.filesize" class="text-xs bg-white/20 px-2 py-0.5 rounded-full font-normal opacity-90 hidden sm:inline">
                   {{ formatBytes(selectedFormat.filesize) }}
                 </span>
@@ -315,7 +315,7 @@
               <!-- Case 9: Empty URL initial state -->
               <template v-else>
                 <Icon icon="ri:link" class="w-5 h-5 opacity-70" />
-                <span>Enter Video URL</span>
+                <span>{{ t('Enter Video URL') }}</span>
               </template>
             </div>
           </button>
@@ -323,9 +323,9 @@
           <!-- Terms -->
           <div class="text-center mt-6 lg:mt-8">
             <p class="text-gray-500 dark:text-gray-400 text-sm">
-              by continuing, you agree to our
-              <router-link to="/terms" class="text-[#f32b2b] hover:text-[#ff4b4b] transition-colors">
-                terms and ethics of use
+              {{ t('by continuing, you agree to our') }}
+              <router-link :to="localizedPath('/terms')" class="text-[#f32b2b] hover:text-[#ff4b4b] transition-colors">
+                {{ t('terms and ethics of use') }}
               </router-link>
             </p>
           </div>
@@ -348,11 +348,11 @@
           </div>
           <div class="relative flex items-center gap-2 flex-nowrap">
             <Icon icon="ri:shield-star-line" class="w-4 h-4 sm:w-5 sm:h-5 text-[#f32b2b] shrink-0" />
-            <span class="font-medium">Get <span class="text-[#f32b2b] mr-1">unlimited</span>access</span>
+            <span class="font-medium">{{ t('Sign up to download videos') }}</span>
             <div class="flex items-center border-l border-gray-300/50 dark:border-white/20 shrink-0 ml-2">
               <router-link to="/register"
                 class="px-2.5 py-0.5 text-[#f32b2b] hover:bg-[#f32b2b]/10 rounded-lg transition-colors font-medium ml-2">
-                Sign up
+                {{ t('Sign up') }}
               </router-link>
             </div>
           </div>
@@ -364,6 +364,7 @@
 </template>
 
 <script setup lang="ts">
+import { t, localizedPath } from '@/i18n'
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { Icon } from '@iconify/vue'
 import { useVideoStore } from '../stores/video'

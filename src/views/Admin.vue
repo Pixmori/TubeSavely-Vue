@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/i18n'
 import { ref, onMounted } from 'vue'
 // import { useUserStore } from '../stores/user'
 
@@ -28,11 +29,11 @@ onMounted(() => {
 <template>
   <div class="container mx-auto px-4 py-8">
     <div class="form-container">
-      <h1 class="text-2xl font-bold text-gray-800 mb-6">管理员面板</h1>
+      <h1 class="text-2xl font-bold text-gray-800 mb-6">{{ t('Admin Dashboard') }}</h1>
       
       <div class="space-y-4">
         <div class="bg-white rounded-xl p-6">
-          <h2 class="text-xl font-semibold text-gray-800 mb-4">用户列表</h2>
+          <h2 class="text-xl font-semibold text-gray-800 mb-4">{{ t('User List') }}</h2>
           <div class="space-y-2">
             <div v-for="user in users" :key="user.username" 
                  class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">

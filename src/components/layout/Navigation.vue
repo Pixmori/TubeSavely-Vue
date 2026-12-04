@@ -9,7 +9,7 @@
         <!-- Logo and Main Nav -->
         <div class="flex items-center">
           <router-link 
-            to="/"
+            :to="localizedPath('/')"
             class="text-lg sm:text-xl font-bold text-[#f32b2b] hover:text-[#ff4b4b] transition-colors"
           >
             TubeSavely
@@ -20,6 +20,7 @@
             <!-- Theme Toggle Button -->
             <button
               @click="themeStore.toggleTheme"
+              :aria-label="themeStore.isDark ? t('Light Mode') : t('Dark Mode')"
               class="text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b] transition-colors"
             >
               <Icon 
@@ -31,10 +32,10 @@
             <router-link 
               v-for="item in navItems" 
               :key="item.path"
-              :to="item.path" 
+              :to="localizedPath(item.path)"
               class="relative group py-2 flex items-center gap-1.5"
               :class="[
-                $route.path === item.path 
+                $route.path === localizedPath(item.path)
                   ? 'text-[#f32b2b]' 
                   : 'text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b]'
               ]"
@@ -42,11 +43,11 @@
               <Icon 
                 :icon="item.icon" 
                 class="w-4 h-4 opacity-60 transition-colors" 
-                :class="{ 'opacity-100': $route.path === item.path }"
+                :class="{ 'opacity-100': $route.path === localizedPath(item.path) }"
               />
-              <span class="transition-colors">{{ item.name }}</span>
+              <span class="transition-colors">{{ t(item.name) }}</span>
               <div class="absolute bottom-0 left-0 w-full h-0.5 bg-[#f32b2b] scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
-                   :class="{ 'scale-x-100': $route.path === item.path }">
+                   :class="{ 'scale-x-100': $route.path === localizedPath(item.path) }">
               </div>
             </router-link>
           </nav>
@@ -54,9 +55,12 @@
 
         <!-- Auth Buttons or User Menu -->
         <div class="flex items-center space-x-4">
+          <LanguageSelect />
           <!-- Mobile Menu Button -->
           <button 
             @click="isMobileMenuOpen = !isMobileMenuOpen"
+            :aria-label="t('Toggle navigation menu')"
+            :aria-expanded="isMobileMenuOpen"
             class="md:hidden text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b] transition-colors"
           >
             <Icon 
@@ -74,13 +78,13 @@
                 to="/login"
                 class="text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b] transition-colors"
               >
-                Login
+                {{ t('Login') }}
               </router-link>
               <router-link 
                 to="/register"
                 class="btn-primary"
               >
-                Sign Up
+                {{ t('Sign Up') }}
               </router-link>
             </div>
           </template>
@@ -106,16 +110,16 @@
                 :icon="themeStore.isDark ? 'ri:sun-line' : 'ri:moon-line'" 
                 class="w-4 h-4 opacity-60"
               />
-              <span>{{ themeStore.isDark ? 'Light Mode' : 'Dark Mode' }}</span>
+              <span>{{ themeStore.isDark ? t('Light Mode') : t('Dark Mode') }}</span>
             </button>
 
             <router-link 
               v-for="item in navItems" 
               :key="item.path"
-              :to="item.path" 
+              :to="localizedPath(item.path)"
               class="flex items-center gap-1.5 transition-colors"
               :class="[
-                $route.path === item.path 
+                $route.path === localizedPath(item.path)
                   ? 'text-[#f32b2b]' 
                   : 'text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b]'
               ]"
@@ -124,9 +128,9 @@
               <Icon 
                 :icon="item.icon" 
                 class="w-4 h-4 opacity-60 transition-colors" 
-                :class="{ 'opacity-100': $route.path === item.path }"
+                :class="{ 'opacity-100': $route.path === localizedPath(item.path) }"
               />
-              <span class="transition-colors">{{ item.name }}</span>
+              <span class="transition-colors">{{ t(item.name) }}</span>
             </router-link>
 
             <template v-if="!userStore.localUser">
@@ -136,14 +140,14 @@
                   class="text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b] transition-colors"
                   @click="isMobileMenuOpen = false"
                 >
-                  Login
+                  {{ t('Login') }}
                 </router-link>
                 <router-link 
                   to="/register"
                   class="btn-primary text-center"
                   @click="isMobileMenuOpen = false"
                 >
-                  Sign Up
+                  {{ t('Sign Up') }}
                 </router-link>
               </div>
             </template>
@@ -166,10 +170,12 @@
 </template>
 
 <script setup lang="ts">
+import { t, localizedPath } from '@/i18n'
 import { ref } from 'vue'
 import { Icon } from '@iconify/vue'
 import { useUserStore } from '../../stores/user'
 import { useThemeStore } from '../../stores/theme'
+import LanguageSelect from './LanguageSelect.vue'
 import UserMenu from '@/components/user/UserMenu.vue'
 import SupportedServices from '../common/SupportedPlatform.vue'
 

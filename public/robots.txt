@@ -1,10 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /login
-Disallow: /register
-Disallow: /profile
-Disallow: /settings
-Disallow: /download-history
-Disallow: /credits-history
 
 Sitemap: https://tubesavely.com/sitemap.xml

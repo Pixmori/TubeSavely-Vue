@@ -33,12 +33,13 @@
       v-if="errorMessage" 
       class="mt-1 text-xs text-red-500"
     >
-      {{ errorMessage }}
+      {{ t(errorMessage) }}
     </p>
   </div>
 </template>
 
 <script setup lang="ts">
+import { t } from '@/i18n'
 import { Icon } from '@iconify/vue'
 import { PropType } from 'vue'
 

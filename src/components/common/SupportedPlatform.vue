@@ -7,7 +7,7 @@
     <div class="relative backdrop-blur-xl bg-white/70 dark:bg-gray-900/70 rounded-2xl w-full max-w-3xl max-h-[80vh] shadow-2xl border border-white/10 flex flex-col">
       <!-- Header -->
       <div class="flex justify-between items-center p-6 border-b border-gray-200/10 dark:border-gray-700/10">
-        <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Supported Platforms</h2>
+        <h2 class="text-2xl font-bold text-gray-800 dark:text-white">{{ t('Supported Platforms') }}</h2>
         <button @click="$emit('close')" 
           class="w-8 h-8 flex items-center justify-center bg-gray-100 dark:bg-gray-800 
                  hover:bg-[#f32b2b]/10 dark:hover:bg-[#f32b2b]/20 
@@ -26,7 +26,7 @@
                class="flex flex-col items-center p-3 rounded-xl backdrop-blur-sm border border-white/5
                       hover:bg-[#f32b2b]/10 transition-all duration-300 group">
             <Icon :icon="service.icon" class="w-10 h-10 mb-2 text-gray-600 dark:text-gray-300 group-hover:text-[#f32b2b] transition-colors" />
-            <span class="text-sm font-medium text-center text-gray-600 dark:text-gray-300 group-hover:text-[#f32b2b] transition-colors">{{ service.name }}</span>
+            <span class="text-sm font-medium text-center text-gray-600 dark:text-gray-300 group-hover:text-[#f32b2b] transition-colors">{{ t(service.name) }}</span>
           </div>
         </div>
       </div>
@@ -35,6 +35,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/i18n'
 import { Icon } from '@iconify/vue'
 
 defineProps<{

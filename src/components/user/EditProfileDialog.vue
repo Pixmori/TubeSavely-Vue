@@ -14,7 +14,7 @@
             <DialogPanel
               class="w-full max-w-md overflow-hidden rounded-2xl bg-white/50 dark:bg-gray-800/50 backdrop-blur-2xl p-6 text-left align-middle shadow-xl dark:border-gray-700/30 will-change-transform">
               <DialogTitle as="h3" class="text-lg font-semibold leading-6 text-gray-900 dark:text-white mb-4">
-                Change Password
+                {{ t('Change Password') }}
               </DialogTitle>
 
               <div class="space-y-6">
@@ -44,16 +44,16 @@
                   <!-- 已设置密码的用户显示修改密码表单 -->
                   <template v-if="hasPassword">
                     <div>
-                      <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">Current Password</label>
+                      <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">{{ t('Current Password') }}</label>
                       <input v-model="password.current" type="password" class="form-input w-full"
                         :disabled="isLoading" />
                     </div>
                     <div>
-                      <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">New Password</label>
+                      <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">{{ t('New Password') }}</label>
                       <input v-model="password.new" type="password" class="form-input w-full" :disabled="isLoading" />
                     </div>
                     <div>
-                      <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">Confirm New Password</label>
+                      <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">{{ t('Confirm New Password') }}</label>
                       <input v-model="password.confirm" type="password" class="form-input w-full"
                         :disabled="isLoading" />
                     </div>
@@ -62,11 +62,11 @@
                   <!-- 未设置密码的用户显示设置密码表单 -->
                   <template v-else>
                     <div>
-                      <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">New Password</label>
+                      <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">{{ t('New Password') }}</label>
                       <input v-model="password.new" type="password" class="form-input w-full" :disabled="isLoading" />
                     </div>
                     <div>
-                      <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">Confirm Password</label>
+                      <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">{{ t('Confirm Password') }}</label>
                       <input v-model="password.confirm" type="password" class="form-input w-full"
                         :disabled="isLoading" />
                     </div>
@@ -76,11 +76,11 @@
 
               <div class="mt-6 flex justify-end space-x-4">
                 <button type="button" class="btn-secondary" @click="closeDialog" :disabled="isLoading">
-                  Cancel
+                  {{ t('Cancel') }}
                 </button>
                 <button type="button" class="btn-primary" @click="saveChanges"
                   :disabled="isLoading || !hasChanges || (hasPasswordInput && !isPasswordValid)">
-                  {{ isLoading ? 'Saving...' : 'Save Changes' }}
+                  {{ isLoading ? t('Saving...') : t('Save Changes') }}
                 </button>
               </div>
             </DialogPanel>
@@ -92,6 +92,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/i18n'
 import { ref, computed, onMounted } from 'vue'
 import {
   Dialog,
@@ -239,10 +240,9 @@ const saveChanges = async () => {
 
     // 根据实际更新结果决定是否关闭对话框
     if (avatarUpdated || passwordUpdated) {
-      const successMessage = [
-        avatarUpdated && 'Avatar',
-        passwordUpdated && 'Password'
-      ].filter(Boolean).join(' and ') + ' updated successfully'
+      const successMessage = avatarUpdated && passwordUpdated
+        ? 'Avatar and password updated successfully'
+        : avatarUpdated ? 'Avatar updated successfully' : 'Password updated successfully'
       
       toastStore.showToast(successMessage, 'success')
       emit('saved')

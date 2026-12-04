@@ -16,12 +16,12 @@
               <div>
                 <h1 class="text-2xl font-bold text-gray-800 dark:text-white">{{ userStore.localUser?.username }}</h1>
                 <p class="text-gray-600 dark:text-gray-300">{{ userStore.localUser?.email }}</p>
-                <p class="text-sm text-gray-500 dark:text-gray-400">Member since {{
+                <p class="text-sm text-gray-500 dark:text-gray-400">{{ t('Member since') }} {{
                   formatDate(userStore.localUser?.created_at) }}</p>
               </div>
               <button @click="openEditProfile" class="btn-secondary">
                 <!-- Edit Profile -->
-                Change Password
+                {{ t('Change Password') }}
               </button>
             </div>
           </div>
@@ -29,8 +29,8 @@
 
         <!-- Free plan notice -->
         <div class="bg-white/50 dark:bg-gray-800/50 p-6 rounded-xl border border-white/20 dark:border-gray-700/30 backdrop-blur-sm mb-8">
-          <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-2">Free downloads</h3>
-          <p class="text-sm text-gray-600 dark:text-gray-300">Video parsing and downloads are free. Sign in to keep your extraction history synced to your account.</p>
+          <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-2">{{ t('Free downloads') }}</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300">{{ t('Video parsing and downloads are free. Sign in to keep your extraction history synced to your account.') }}</p>
         </div>
 
         <!-- Profile Stats -->
@@ -56,9 +56,9 @@
         <div
           class="bg-white/50 dark:bg-gray-800/50 p-6 rounded-xl border border-white/20 dark:border-gray-700/30 backdrop-blur-sm">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Extraction History</h3>
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">{{ t('Extraction History') }}</h3>
             <RouterLink to="/download-history" class="text-sm text-[#f32b2b] hover:underline">
-              View All
+              {{ t('View All') }}
             </RouterLink>
           </div>
           <div class="space-y-4">
@@ -92,7 +92,7 @@
 
             <div v-if="recentVideoHistory.length === 0&&!isLoadingVideos" class="text-center py-8">
               <Icon icon="ri:inbox-line" class="w-12 h-12 text-gray-400 mx-auto mb-3" />
-              <p class="text-gray-500 dark:text-gray-400">No extraction history found yet</p>
+              <p class="text-gray-500 dark:text-gray-400">{{ t('No extraction history found yet') }}</p>
             </div>
           </div>
         </div>
@@ -110,6 +110,7 @@
 </template>
 
 <script setup lang="ts">
+import { locale, t } from '@/i18n'
 import { ref, onMounted } from 'vue'
 import { Icon } from '@iconify/vue'
 import { RouterLink } from 'vue-router'
@@ -162,7 +163,7 @@ const handleProfileSaved = () => {
 
 const formatDate = (date: string | undefined) => {
   if (!date) return ''
-  return new Date(date).toLocaleDateString('en-US', {
+  return new Date(date).toLocaleDateString(locale.value, {
     year: 'numeric',
     month: 'long',
     day: 'numeric'

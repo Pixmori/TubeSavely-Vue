@@ -57,10 +57,6 @@ export const useVideoStore = defineStore('video', () => {
         return
       }
 
-      if (userStore.getCredits() < 3) {
-        toastStore.showToast('Insufficient credits. You need 3 credits to download.', 'error')
-        return
-      }
       isLoading.value = true
       error.value = ''
       videoInfo.value = null
@@ -124,7 +120,7 @@ export const useVideoStore = defineStore('video', () => {
       downloadLoaded.value = 0
       downloadTotal.value = selectedFormat.filesize || 0
 
-      // Credits are charged once on successful parsing. Download uses that result.
+      // Download uses a format from the user's parse result.
       const blob = await videoService.download(
         videoInfo.value.url,
         {

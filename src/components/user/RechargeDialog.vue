@@ -14,12 +14,12 @@
             <DialogPanel
               class="w-full max-w-2xl transform overflow-hidden rounded-2xl bg-white/50 dark:bg-gray-800/50 backdrop-blur-2xl p-8 text-left align-middle shadow-xl transition-all dark:border dark:border-gray-700/30">
               <DialogTitle as="h3" class="text-xl font-medium leading-6 text-gray-900 dark:text-white mb-6">
-                Recharge Credits
+                {{ t('Recharge Credits') }}
               </DialogTitle>
 
               <!-- Credit Packages -->
               <div class="mb-8">
-                <p class="mb-3 text-sm font-medium text-gray-700 dark:text-gray-300">Select credits</p>
+                <p class="mb-3 text-sm font-medium text-gray-700 dark:text-gray-300">{{ t('Select credits') }}</p>
                 <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
                   <button v-for="amount in predefinedAmounts" :key="amount.id" @click="selectedAmount = amount"
                     :class="[
@@ -28,7 +28,7 @@
                         ? 'border-[#f32b2b] bg-[#f32b2b]/10 text-[#f32b2b] shadow-md'
                         : 'border-gray-300 dark:border-gray-700 hover:border-[#f32b2b] hover:bg-[#f32b2b]/5'
                     ]">
-                    <div class="text-lg font-medium">{{ amount.credits }} Credits</div>
+                    <div class="text-lg font-medium">{{ amount.credits }} {{ t('Credits') }}</div>
                     <div class="text-sm text-gray-500 dark:text-gray-400">
                       {{ formatAmount(amount) }}
                     </div>
@@ -38,8 +38,8 @@
 
               <!-- Payment Methods -->
               <div class="mb-8">
-                <p class="mb-3 text-sm font-medium text-gray-700 dark:text-gray-300">Payment method</p>
-                <p v-if="configuredMethods.length === 0" class="text-sm text-gray-500">No payment method is available.</p>
+                <p class="mb-3 text-sm font-medium text-gray-700 dark:text-gray-300">{{ t('Payment method') }}</p>
+                <p v-if="configuredMethods.length === 0" class="text-sm text-gray-500">{{ t('No payment method is available.') }}</p>
                 <div class="grid grid-cols-2 gap-4">
                   <button v-for="method in configuredMethods" :key="method.id" @click="selectedPaymentMethod = method"
                     :class="[
@@ -89,7 +89,7 @@
                       <span v-else class="text-xl">💳</span>
                     </span>
 
-                    <span class="text-base font-medium">{{ method.name }}</span>
+                    <span class="text-base font-medium">{{ t(method.name) }}</span>
                   </button>
                 </div>
               </div>
@@ -101,18 +101,18 @@
 
               <!-- Error Message -->
               <div v-if="error" class="mb-6 p-4 rounded-lg bg-red-50 text-red-500 text-sm">
-                {{ error }}
+                {{ t(error) }}
               </div>
 
               <!-- Action Buttons -->
               <div class="mt-8 flex justify-end space-x-4">
                 <button type="button" class="btn-secondary" @click="closeDialog">
-                  Cancel
+                  {{ t('Cancel') }}
                 </button>
 
                 <button type="button" class="btn-primary"
                   :disabled="!selectedAmount || !selectedPaymentMethod || isLoading" @click="handleRecharge">
-                  {{ isLoading ? 'Processing...' : 'Recharge Now' }}
+                  {{ isLoading ? t('Processing...') : t('Recharge Now') }}
                 </button>
               </div>
             </DialogPanel>
@@ -124,6 +124,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/i18n'
 import { ref, watch, onMounted } from 'vue'
 import {
   Dialog,

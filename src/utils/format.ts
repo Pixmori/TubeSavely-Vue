@@ -1,11 +1,13 @@
+import { locale, t } from '@/i18n'
+
 export const formatDate = (date: Date | string, format: 'short' | 'long' = 'short'): string => {
   const d = new Date(date)
   
   if (format === 'short') {
-    return d.toLocaleDateString()
+    return d.toLocaleDateString(locale.value)
   }
   
-  return d.toLocaleDateString('en-US', {
+  return d.toLocaleDateString(locale.value, {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -15,7 +17,7 @@ export const formatDate = (date: Date | string, format: 'short' | 'long' = 'shor
 }
 
 export const formatBytes = (bytes: number, decimals = 2): string => {
-  if (bytes === 0) return '0 Bytes'
+  if (bytes === 0) return t('0 Bytes')
 
   const k = 1024
   const dm = decimals < 0 ? 0 : decimals
@@ -23,7 +25,7 @@ export const formatBytes = (bytes: number, decimals = 2): string => {
 
   const i = Math.floor(Math.log(bytes) / Math.log(k))
 
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i]
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + t(sizes[i])
 }
 
 export const formatDuration = (seconds: number): string => {

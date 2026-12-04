@@ -31,7 +31,7 @@ export const useUserStore = defineStore('user', () => {
 
   // 从本地存储加载偏好设置
   const loadPreferences = () => {
-    const savedPreferences = localStorage.getItem('userPreferences')
+    const savedPreferences = globalThis.localStorage?.getItem('userPreferences')
     if (savedPreferences) {
       preferences.value = JSON.parse(savedPreferences)
     }
@@ -52,8 +52,8 @@ export const useUserStore = defineStore('user', () => {
 
   // 初始化状态
   const initState = () => {
-    const savedUser = localStorage.getItem('userState')
-    const savedToken = localStorage.getItem('token')
+    const savedUser = globalThis.localStorage?.getItem('userState')
+    const savedToken = globalThis.localStorage?.getItem('token')
     if (savedUser && savedToken) {
       try {
         localUser.value = JSON.parse(savedUser)
@@ -64,11 +64,10 @@ export const useUserStore = defineStore('user', () => {
     }
   }
 
-  // 初始化
-  initState()
-
-  // 初始化时加载偏好设置
-  loadPreferences()
+  if (!import.meta.env.SSR) {
+    initState()
+    loadPreferences()
+  }
 
   const setUser = (userData: User | null) => {
     localUser.value = userData

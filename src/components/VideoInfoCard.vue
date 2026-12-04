@@ -30,7 +30,7 @@
           </div>
         </div>
         <div class="flex items-center space-x-2 mt-2">
-          <span class="text-sm text-gray-600">Available formats:</span>
+          <span class="text-sm text-gray-600">{{ t('Available formats:') }}</span>
           <div class="flex items-center space-x-1">
             <span 
               v-for="format in video.formats" 
@@ -47,6 +47,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/i18n'
 interface Video {
   title: string
   thumbnail: string

@@ -41,9 +41,9 @@
                     <Icon icon="heroicons:check" class="w-8 h-8 text-green-500 dark:text-green-400" />
                   </div>
                   <DialogTitle as="h3" class="text-xl font-semibold text-gray-800 dark:text-white">
-                    {{ message }}
+                    {{ t(message) }}
                   </DialogTitle>
-                  <p class="text-sm text-gray-600 dark:text-gray-300">Redirecting you to the app...</p>
+                  <p class="text-sm text-gray-600 dark:text-gray-300">{{ t('Redirecting you to the app...') }}</p>
                 </div>
               </Transition>
 
@@ -61,14 +61,14 @@
                     <Icon icon="heroicons:x-mark" class="w-8 h-8 text-red-500 dark:text-red-400" />
                   </div>
                   <DialogTitle as="h3" class="text-xl font-semibold text-gray-800 dark:text-white">
-                    {{ message }}
+                    {{ t(message) }}
                   </DialogTitle>
-                  <p class="text-sm text-gray-600 dark:text-gray-300">Please try again</p>
+                  <p class="text-sm text-gray-600 dark:text-gray-300">{{ t('Please try again') }}</p>
                   <button 
                     @click="onClose" 
                     class="mt-3 px-5 py-2 text-sm text-white bg-[#f32b2b] rounded-lg hover:bg-[#ff4b4b] transition-colors"
                   >
-                    Back to Login
+                    {{ t('Back to Login') }}
                   </button>
                 </div>
               </Transition>
@@ -90,9 +90,9 @@
                     <div class="absolute inset-0 rounded-full border-[3px] border-[#f32b2b] border-t-transparent animate-spin"></div>
                   </div>
                   <DialogTitle as="h3" class="text-xl font-semibold text-gray-800 dark:text-white">
-                    {{ message }}
+                    {{ t(message) }}
                   </DialogTitle>
-                  <p class="text-sm text-gray-600 dark:text-gray-300">Please wait while we process your login...</p>
+                  <p class="text-sm text-gray-600 dark:text-gray-300">{{ t('Please wait while we process your login...') }}</p>
                 </div>
               </Transition>
             </DialogPanel>
@@ -104,6 +104,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/i18n'
 import { Dialog, DialogPanel, DialogTitle, TransitionRoot, TransitionChild } from '@headlessui/vue'
 import { Icon } from '@iconify/vue'
 

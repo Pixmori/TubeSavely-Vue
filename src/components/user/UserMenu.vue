@@ -12,7 +12,7 @@
       <div class="text-left">
         <span class="text-gray-600 dark:text-gray-300">{{ user.username }}</span>
         <div class="text-sm text-gray-500 dark:text-gray-400">
-          Free account
+          {{ t('Free account') }}
         </div>
       </div>
       <Icon 
@@ -38,7 +38,7 @@
           class="flex items-center px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-[#f32b2b]/5 dark:hover:bg-[#f32b2b]/10 transition-colors"
         >
           <Icon icon="ri:user-line" class="w-5 h-5 mr-2" />
-          Profile
+          {{ t('Profile') }}
         </router-link>
         
         <!-- <router-link
@@ -56,7 +56,7 @@
           class="w-full flex items-center px-4 py-2 text-[#f32b2b] hover:bg-[#f32b2b]/5 dark:hover:bg-[#f32b2b]/10 transition-colors"
         >
           <Icon icon="ri:logout-box-line" class="w-5 h-5 mr-2" />
-          Logout
+          {{ t('Logout') }}
         </button>
       </div>
     </Transition>
@@ -64,6 +64,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/i18n'
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { Icon } from '@iconify/vue'

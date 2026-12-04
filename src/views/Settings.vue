@@ -6,20 +6,20 @@
       <Navigation />
 
       <div class="w-full backdrop-blur-xl bg-white/50 dark:bg-gray-800/50 border border-white/20 dark:border-gray-700/30 rounded-2xl p-8 shadow-lg mt-5">
-        <h1 class="text-2xl font-bold text-gray-800 dark:text-white mb-6">Settings</h1>
+        <h1 class="text-2xl font-bold text-gray-800 dark:text-white mb-6">{{ t('Settings') }}</h1>
 
         <!-- Download Preferences -->
         <div class="space-y-6">
           <div>
-            <h2 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">Download Preferences</h2>
+            <h2 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">{{ t('Download Preferences') }}</h2>
             <div class="space-y-6">
               <!-- Default Quality -->
               <div>
-                <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">Default Video Quality</label>
+                <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">{{ t('Default Video Quality') }}</label>
                 <CustomSelect
                   v-model="preferences.defaultQuality"
                   :options="[
-                    { value: 'best', label: 'Best Available' },
+                    { value: 'best', label: t('Best Available') },
                     { value: '1080p', label: '1080P' },
                     { value: '720p', label: '720P' },
                     { value: '480p', label: '480P' },
@@ -27,15 +27,15 @@
                   ]"
                 />
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  This will be used as the default quality when downloading videos
+                  {{ t('This will be used as the default quality when downloading videos') }}
                 </p>
               </div>
               
               <!-- Auto Convert -->
               <div class="flex items-center justify-between">
                 <div>
-                  <div class="text-sm text-gray-600 dark:text-gray-400">Auto Convert to MP4</div>
-                  <div class="text-xs text-gray-500 dark:text-gray-400">Automatically convert videos to MP4 format</div>
+                  <div class="text-sm text-gray-600 dark:text-gray-400">{{ t('Auto Convert to MP4') }}</div>
+                  <div class="text-xs text-gray-500 dark:text-gray-400">{{ t('Automatically convert videos to MP4 format') }}</div>
                 </div>
                 <label class="relative inline-flex items-center cursor-pointer">
                   <input 
@@ -50,8 +50,8 @@
               <!-- Notification -->
               <div class="flex items-center justify-between">
                 <div>
-                  <div class="text-sm text-gray-600 dark:text-gray-400">Download Notifications</div>
-                  <div class="text-xs text-gray-500 dark:text-gray-400">Get notified when downloads complete</div>
+                  <div class="text-sm text-gray-600 dark:text-gray-400">{{ t('Download Notifications') }}</div>
+                  <div class="text-xs text-gray-500 dark:text-gray-400">{{ t('Get notified when downloads complete') }}</div>
                 </div>
                 <label class="relative inline-flex items-center cursor-pointer">
                   <input 
@@ -65,17 +65,17 @@
 
               <!-- Concurrent Downloads -->
               <div>
-                <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">Maximum Concurrent Downloads</label>
+                <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">{{ t('Maximum Concurrent Downloads') }}</label>
                 <CustomSelect
                   v-model="preferences.maxConcurrent"
                   :options="[
-                    { value: '1', label: '1 download at a time' },
-                    { value: '2', label: '2 downloads at a time' },
-                    { value: '3', label: '3 downloads at a time' }
+                    { value: '1', label: t('1 download at a time') },
+                    { value: '2', label: t('2 downloads at a time') },
+                    { value: '3', label: t('3 downloads at a time') }
                   ]"
                 />
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  Higher numbers may affect download speed and system performance
+                  {{ t('Higher numbers may affect download speed and system performance') }}
                 </p>
               </div>
             </div>
@@ -87,7 +87,7 @@
             :disabled="isLoading || !hasChanges"
             class="btn-primary w-full"
           >
-            {{ isLoading ? 'Saving...' : 'Save Preferences' }}
+            {{ isLoading ? t('Saving...') : t('Save Preferences') }}
           </button>
         </div>
 
@@ -97,7 +97,7 @@
             @click="logout"
             class="btn-danger w-full"
           >
-            Sign Out
+            {{ t('Sign Out') }}
           </button>
         </div>
       </div>
@@ -107,6 +107,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/i18n'
 import { ref, computed } from 'vue'
 import { useUserStore } from '../stores/user'
 import { useToastStore } from '../stores/toast'

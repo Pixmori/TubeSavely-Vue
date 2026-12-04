@@ -8,7 +8,7 @@
       <div
         class="w-full backdrop-blur-xl bg-white/50 dark:bg-gray-800/50 border border-white/20 dark:border-gray-700/30 rounded-2xl p-8 shadow-lg mt-5">
         <div class="flex items-center justify-between mb-6">
-          <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Extraction History</h1>
+          <h1 class="text-2xl font-bold text-gray-800 dark:text-white">{{ t('Extraction History') }}</h1>
           <div class="flex items-center space-x-2">
             <!-- <input
               type="text"
@@ -70,7 +70,7 @@
               </button> -->
                 <button @click="deleteVideo(video.id)"
                   class="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-all"
-                  title="Delete">
+                  :title="t('Delete')">
                   <Icon icon="ri:delete-bin-line" class="w-5 h-5" />
                 </button>
               </div>
@@ -80,9 +80,9 @@
           <!-- Empty State -->
           <div v-if="!paging?.total&&!isLoading" class="text-center py-12">
             <Icon icon="ri:inbox-line" class="w-16 h-16 text-gray-400 mx-auto mb-4" />
-            <p class="text-gray-500 dark:text-gray-400 text-lg">No extraction history found</p>
+            <p class="text-gray-500 dark:text-gray-400 text-lg">{{ t('No extraction history found') }}</p>
             <p class="text-gray-400 dark:text-gray-500 text-sm mt-2">
-              Your extraction history will appear here
+              {{ t('Your extraction history will appear here') }}
             </p>
           </div>
         </div>
@@ -90,15 +90,15 @@
         <!-- Pagination -->
         <div v-if="paging.records.length > 0" class="mt-6 flex items-center justify-between">
           <p class="text-sm text-gray-500 dark:text-gray-400">
-            Showing {{ paging.current }}-{{ paging.pages }} of {{ paging.total }} extractions
+            {{ t('Showing {0}-{1} of {2} extractions', paging.current, paging.pages, paging.total) }}
           </p>
           <div class="flex items-center space-x-2">
-            <button @click="loadPage(currentPage - 1)" :disabled="currentPage === 1"
+            <button @click="loadPage(currentPage - 1)" :aria-label="t('Previous page')" :disabled="currentPage === 1"
               class="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-all disabled:opacity-50">
               <Icon icon="ri:arrow-left-s-line" class="w-5 h-5" />
             </button>
-            <span class="text-sm text-gray-600 dark:text-gray-400">Page {{ currentPage }}</span>
-            <button @click="loadPage(currentPage + 1)" :disabled="paging.current >= paging.pages"
+            <span class="text-sm text-gray-600 dark:text-gray-400">{{ t('Page {0}', currentPage) }}</span>
+            <button @click="loadPage(currentPage + 1)" :aria-label="t('Next page')" :disabled="paging.current >= paging.pages"
               class="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-all disabled:opacity-50">
               <Icon icon="ri:arrow-right-s-line" class="w-5 h-5" />
             </button>
@@ -111,20 +111,19 @@
     <!-- Delete Confirmation Dialog -->
     <div v-if="showDeleteConfirm" class="fixed inset-0 bg-black/25 backdrop-blur-sm flex items-center justify-center z-50">
       <div class="w-full max-w-sm transform overflow-hidden rounded-2xl bg-white/75 dark:bg-gray-800/80 backdrop-blur-2xl p-6 mx-4 text-left align-middle shadow-xl transition-all dark:border dark:border-gray-700/30">
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Confirm Delete</h3>
-        <p class="text-gray-600 dark:text-gray-300 mb-6">Are you sure you want to delete this extraction record? This
-          action cannot be undone.</p>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">{{ t('Confirm Delete') }}</h3>
+        <p class="text-gray-600 dark:text-gray-300 mb-6">{{ t('Are you sure you want to delete this extraction record? This action cannot be undone.') }}</p>
         <div class="mt-6 flex justify-end space-x-4">
           <button @click="showDeleteConfirm = false" class="btn-secondary">
-            Cancel
+            {{ t('Cancel') }}
           </button>
           <button @click="confirmDelete()" class="btn-primary flex items-center justify-center min-w-[80px]">
             <template v-if="isDeleting === videoToDelete">
               <Icon icon="ri:loader-4-line" class="w-5 h-5 mr-1 animate-spin" />
-              Deleting...
+              {{ t('Deleting...') }}
             </template>
             <template v-else>
-              Delete
+              {{ t('Delete') }}
             </template>
           </button>
         </div>
@@ -134,6 +133,7 @@
 </template>
 
 <script setup lang="ts">
+import { locale, t } from '@/i18n'
 import { ref, onMounted } from 'vue'
 import { Icon } from '@iconify/vue'
 import { useToastStore } from '../stores/toast'
@@ -210,7 +210,7 @@ const confirmDelete = async () => {
 }
 
 const formatDate = (date: string) => {
-  return new Date(date).toLocaleDateString('en-US', {
+  return new Date(date).toLocaleDateString(locale.value, {
     year: 'numeric',
     month: 'long',
     day: 'numeric',

@@ -17,12 +17,13 @@
         'bg-yellow-500 text-white': type === 'warning'
       }"
     >
-      {{ message }}
+      {{ t(message) }}
     </div>
   </Transition>
 </template>
 
 <script setup lang="ts">
+import { t } from '@/i18n'
 interface Props {
   show: boolean
   message: string

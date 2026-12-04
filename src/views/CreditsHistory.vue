@@ -8,7 +8,7 @@
       <div
         class="w-full backdrop-blur-xl bg-white/50 dark:bg-gray-800/50 border border-white/20 dark:border-gray-700/30 rounded-2xl p-8 shadow-lg mt-5">
         <div class="flex items-center justify-between mb-6">
-          <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Credits History</h1>
+          <h1 class="text-2xl font-bold text-gray-800 dark:text-white">{{ t('Credits History') }}</h1>
         </div>
 
         <!-- Credits Summary -->
@@ -16,7 +16,7 @@
           class="bg-gradient-to-r from-blue-500/10 to-purple-500/10 p-6 rounded-xl border border-white/20 dark:border-gray-700/30 backdrop-blur-sm mb-8">
           <div class="flex items-end space-x-2">
             <span class="text-3xl font-bold text-[#f32b2b]">{{ userStore.localUser?.credits || 0 }}</span>
-            <span class="text-2xl text-gray-500 dark:text-gray-400 mb-1">credits available</span>
+            <span class="text-2xl text-gray-500 dark:text-gray-400 mb-1">{{ t('credits available') }}</span>
           </div>
         </div>
 
@@ -36,8 +36,8 @@
                   ]" />
                 </div>
                 <div>
-                  <p class="text-gray-800 dark:text-white font-medium">{{ credit.action }}</p>
-                  <p class="text-gray-800 dark:text-white text-sm">{{ credit.description }}</p>
+                  <p class="text-gray-800 dark:text-white font-medium">{{ t(credit.action) }}</p>
+                  <p class="text-gray-800 dark:text-white text-sm">{{ t(credit.description) }}</p>
                   <p class="text-sm text-gray-500 dark:text-gray-400">{{ formatDate(credit.created_at) }}</p>
                 </div>
               </div>
@@ -48,7 +48,7 @@
                 ]">
                   {{ credit.credits >= 0 ? '+' : '' }}{{ credit.credits }}
                 </p>
-                <p class="text-sm text-gray-500 whitespace-nowrap">Balance: {{ userStore.getCredits() }}</p>
+                <p class="text-sm text-gray-500 whitespace-nowrap">{{ t('Balance:') }} {{ userStore.getCredits() }}</p>
               </div>
             </div>
           </template>
@@ -56,15 +56,15 @@
           <!-- Pagination -->
           <div v-if="paging.records.length > 0" class="mt-6 flex items-center justify-between">
             <p class="text-sm text-gray-500 dark:text-gray-400">
-              Showing {{ paging.current }}-{{ paging.pages }} of {{ paging.total }} credits
+              {{ t('Showing {0}-{1} of {2} credits', paging.current, paging.pages, paging.total) }}
             </p>
             <div class="flex items-center space-x-2">
-              <button @click="loadPage(currentPage - 1)" :disabled="currentPage === 1"
+              <button @click="loadPage(currentPage - 1)" :aria-label="t('Previous page')" :disabled="currentPage === 1"
                 class="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-all disabled:opacity-50">
                 <Icon icon="ri:arrow-left-s-line" class="w-5 h-5" />
               </button>
-              <span class="text-sm text-gray-600 dark:text-gray-400">Page {{ currentPage }}</span>
-              <button @click="loadPage(currentPage + 1)" :disabled="paging.current >= paging.pages"
+              <span class="text-sm text-gray-600 dark:text-gray-400">{{ t('Page {0}', currentPage) }}</span>
+              <button @click="loadPage(currentPage + 1)" :aria-label="t('Next page')" :disabled="paging.current >= paging.pages"
                 class="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-all disabled:opacity-50">
                 <Icon icon="ri:arrow-right-s-line" class="w-5 h-5" />
               </button>
@@ -75,9 +75,9 @@
           <div v-if="!paging?.total&&!isLoading" class="text-center py-8">
             <!-- <p class="text-gray-500 dark:text-gray-400">No credits transactions yet</p> -->
             <Icon icon="ri:inbox-line" class="w-16 h-16 text-gray-400 mx-auto mb-4" />
-            <p class="text-gray-500 dark:text-gray-400 text-lg">No credits transactions yet</p>
+            <p class="text-gray-500 dark:text-gray-400 text-lg">{{ t('No credits transactions yet') }}</p>
             <p class="text-gray-400 dark:text-gray-500 text-sm mt-2">
-              Your credits history will appear here
+              {{ t('Your credits history will appear here') }}
             </p>
           </div>
         </div>
@@ -89,6 +89,7 @@
 </template>
 
 <script setup lang="ts">
+import { locale, t } from '@/i18n'
 import { ref, onMounted } from 'vue'
 import { Icon } from '@iconify/vue'
 import BackgroundEffect from '../components/BackgroundEffect.vue'
@@ -130,7 +131,7 @@ onMounted(() => {
 })
 
 const formatDate = (date: string) => {
-  return new Date(date).toLocaleDateString('en-US', {
+  return new Date(date).toLocaleDateString(locale.value, {
     year: 'numeric',
     month: 'long',
     day: 'numeric',

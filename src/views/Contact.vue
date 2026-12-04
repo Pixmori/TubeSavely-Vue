@@ -6,45 +6,45 @@
       <Navigation />
 
       <div class="w-full backdrop-blur-xl bg-white/50 dark:bg-gray-800/50 border border-white/20 dark:border-gray-700/30 rounded-2xl p-8 shadow-lg mt-5">
-        <h1 class="text-3xl font-bold text-gray-800 dark:text-white mb-6">Contact Us</h1>
+        <h1 class="text-3xl font-bold text-gray-800 dark:text-white mb-6">{{ t('Contact Us') }}</h1>
         
         <div class="space-y-6">
           <p class="text-gray-600 dark:text-gray-300">
-            Have questions or suggestions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+            {{ t('Have questions or suggestions? We\'d love to hear from you. Send us a message and we\'ll respond as soon as possible.') }}
           </p>
 
           <form class="space-y-6" @submit.prevent="handleSubmit">
             <div>
-              <label class="block text-gray-600 dark:text-gray-300 mb-2">Name</label>
+              <label class="block text-gray-600 dark:text-gray-300 mb-2">{{ t('Name') }}</label>
               <input 
                 v-model="formData.name"
                 type="text"
                 class="form-input"
                 :class="{ 'border-red-500': errors.name }"
               />
-              <p v-if="errors.name" class="mt-1 text-sm text-red-500">{{ errors.name }}</p>
+              <p v-if="errors.name" class="mt-1 text-sm text-red-500">{{ t(errors.name) }}</p>
             </div>
 
             <div>
-              <label class="block text-gray-600 dark:text-gray-300 mb-2">Email</label>
+              <label class="block text-gray-600 dark:text-gray-300 mb-2">{{ t('Email') }}</label>
               <input 
                 v-model="formData.email"
                 type="email"
                 class="form-input"
                 :class="{ 'border-red-500': errors.email }"
               />
-              <p v-if="errors.email" class="mt-1 text-sm text-red-500">{{ errors.email }}</p>
+              <p v-if="errors.email" class="mt-1 text-sm text-red-500">{{ t(errors.email) }}</p>
             </div>
 
             <div>
-              <label class="block text-gray-600 dark:text-gray-300 mb-2">Message</label>
+              <label class="block text-gray-600 dark:text-gray-300 mb-2">{{ t('Message') }}</label>
               <textarea 
                 v-model="formData.content"
                 rows="4"
                 class="form-input"
                 :class="{ 'border-red-500': errors.content }"
               ></textarea>
-              <p v-if="errors.content" class="mt-1 text-sm text-red-500">{{ errors.content }}</p>
+              <p v-if="errors.content" class="mt-1 text-sm text-red-500">{{ t(errors.content) }}</p>
             </div>
 
             <div class="flex justify-center mt-8">
@@ -53,7 +53,7 @@
                 class="btn-primary relative"
                 :disabled="isSubmitting"
               >
-                <span :class="{ 'opacity-0': isSubmitting }">Send Message</span>
+                <span :class="{ 'opacity-0': isSubmitting }">{{ t('Send Message') }}</span>
                 <div v-if="isSubmitting" class="absolute inset-0 flex items-center justify-center">
                   <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
                 </div>
@@ -68,6 +68,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/i18n'
 import { ref, reactive } from 'vue'
 import { useToastStore } from '../stores/toast'
 import { useApi } from '../composables/useApi'

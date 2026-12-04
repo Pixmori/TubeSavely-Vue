@@ -3,10 +3,12 @@
     <BackgroundEffect />
 
     <div class="relative flex flex-col items-center justify-center min-h-screen max-w-md mx-auto px-4 py-16">
+      <LanguageSelect class="mb-4 self-end" />
+
       <!-- Logo -->
       <div class="mb-8 text-center">
-        <h1 class="text-4xl font-bold text-gray-800 dark:text-white">Welcome</h1>
-        <p class="text-gray-600 dark:text-gray-300 mt-2">Sign in to continue</p>
+        <h1 class="text-4xl font-bold text-gray-800 dark:text-white">{{ t('Welcome') }}</h1>
+        <p class="text-gray-600 dark:text-gray-300 mt-2">{{ t('Sign in to continue') }}</p>
       </div>
 
       <!-- Login Form -->
@@ -14,17 +16,17 @@
         class="w-full backdrop-blur-xl bg-white/50 dark:bg-gray-800/50 border border-white/20 dark:border-gray-700/30 rounded-2xl p-8 shadow-lg mt-5">
         <form @submit.prevent="handleSubmit" class="space-y-6">
           <div>
-            <label class="block text-gray-600 dark:text-gray-300 mb-2">Email</label>
+            <label class="block text-gray-600 dark:text-gray-300 mb-2">{{ t('Email') }}</label>
             <input v-model="form.email" type="email" required class="form-input" autocomplete="email" />
           </div>
 
           <div>
-            <label class="block text-gray-600 dark:text-gray-300 mb-2">Password</label>
+            <label class="block text-gray-600 dark:text-gray-300 mb-2">{{ t('Password') }}</label>
             <input v-model="form.password" type="password" required class="form-input" autocomplete="current-password" />
           </div>
 
           <button type="submit" :disabled="userStore.isLoading" class="w-full btn-primary">
-            {{ userStore.isLoading ? 'Signing in...' : 'Sign In' }}
+            {{ userStore.isLoading ? t('Signing in...') : t('Sign In') }}
           </button>
         </form>
 
@@ -34,8 +36,7 @@
             <div class="w-full border-t border-gray-200 dark:border-gray-700"></div>
           </div>
           <div class="relative flex justify-center text-sm">
-            <span class="px-4 bg-white/80 dark:bg-gray-800/50 text-gray-600 dark:text-gray-300 font-medium">Or continue
-              with</span>
+            <span class="px-4 bg-white/80 dark:bg-gray-800/50 text-gray-600 dark:text-gray-300 font-medium">{{ t('Or continue with') }}</span>
           </div>
         </div>
 
@@ -56,7 +57,7 @@
           <button @click="handleSocialLogin('wechat')" :disabled="isProcessingOAuth"
             class="flex items-center justify-center gap-2 px-4 py-2.5 w-full bg-white/80 dark:bg-gray-800/50 hover:bg-gray-50/90 dark:hover:bg-gray-700/50 border border-gray-200/30 dark:border-gray-700/30 rounded-xl text-gray-700 dark:text-gray-300 font-medium transition-colors group col-span-2 disabled:opacity-50 disabled:cursor-not-allowed">
             <Icon icon="ri:wechat-fill" class="w-5 h-5 text-gray-600 dark:text-gray-400 group-hover:text-[#f32b2b]" />
-            <span class="group-hover:text-[#f32b2b]">WeChat</span>
+            <span class="group-hover:text-[#f32b2b]">{{ t('WeChat') }}</span>
           </button>
           <button @click="handleSocialLogin('facebook')" :disabled="isProcessingOAuth"
             class="flex items-center justify-center gap-2 px-4 py-2.5 w-full bg-white/80 dark:bg-gray-800/50 hover:bg-gray-50/90 dark:hover:bg-gray-700/50 border border-gray-200/30 dark:border-gray-700/30 rounded-xl text-gray-700 dark:text-gray-300 font-medium transition-colors group col-span-2 disabled:opacity-50 disabled:cursor-not-allowed">
@@ -67,9 +68,9 @@
 
         <div class="mt-6 text-center">
           <p class="text-gray-600 dark:text-gray-300">
-            Don't have an account?
+            {{ t('Don\'t have an account?') }}
             <router-link to="/register" class="text-[#f32b2b] hover:text-[#ff4b4b] transition-colors">
-              Sign up
+              {{ t('Sign up') }}
             </router-link>
           </p>
         </div>
@@ -84,6 +85,7 @@
 </template>
 
 <script setup lang="ts">
+import { localizedPath, t } from '@/i18n'
 import { ref, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Icon } from '@iconify/vue'
@@ -91,6 +93,7 @@ import { useUserStore } from '../stores/user'
 import { useToastStore } from '../stores/toast'
 import { useThemeStore } from '../stores/theme'
 import BackgroundEffect from '../components/BackgroundEffect.vue'
+import LanguageSelect from '@/components/layout/LanguageSelect.vue'
 import Footer from '../components/layout/Footer.vue'
 import OAuthProcessDialog from '../components/oauth/OAuthProcessDialog.vue'
 import type { UserLogin } from '../types/user'
@@ -116,11 +119,11 @@ const handleSubmit = async () => {
   try {
     const success = await userStore.login(form.value)
     if (success) {
-      await router.push('/')
+      await router.push(localizedPath('/'))
     }
   } catch (error: Error | unknown) {
     console.error('Login error:', error)
-    toastStore.showToast('Login failed: ' + ((error as Error)?.message || 'Unknown error'), 'error')
+    toastStore.showToast(t('Login failed: {0}', t((error as Error)?.message || 'Unknown error')), 'error')
   }
 }
 
@@ -171,7 +174,7 @@ const handleOAuthCallback = async () => {
   if (error) {
     oauthState.value = 'error'
     oauthMessage.value = 'Login failed'
-    toastStore.showToast(`Login failed: ${error}`, 'error')
+    toastStore.showToast(t('Login failed: {0}', t(String(error))), 'error')
     return
   }
 

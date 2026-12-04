@@ -8,39 +8,43 @@
       <div class="w-full backdrop-blur-xl bg-white/50 dark:bg-gray-800/50 border border-white/20 dark:border-gray-700/30 rounded-2xl p-8 shadow-lg mt-5">
         <!-- 标题部分 -->
         <div class="mb-12">
-          <h1 class="text-4xl font-bold text-gray-800 dark:text-white mb-4">Supported Platforms</h1>
+          <h1 class="text-4xl font-bold text-gray-800 dark:text-white mb-4">{{ t('Supported Platforms') }}</h1>
           <p class="text-lg text-gray-600 dark:text-gray-300">
-            Download videos from your favorite platforms with ease
+            {{ t('Download videos from your favorite platforms with ease') }}
           </p>
         </div>
         
         <section class="mb-10">
-          <h2 class="text-2xl font-semibold text-gray-800 dark:text-white mb-4">Video Downloaders</h2>
-          <p class="text-gray-600 dark:text-gray-300 mb-5">Go to a dedicated guide for the platforms you use most.</p>
+          <h2 class="text-2xl font-semibold text-gray-800 dark:text-white mb-4">{{ t('Video Downloaders') }}</h2>
+          <p class="text-gray-600 dark:text-gray-300 mb-5">{{ t('Go to a dedicated guide for the platforms you use most.') }}</p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <router-link to="/youtube-video-downloader" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
-              <span class="font-semibold text-gray-800 dark:text-white">YouTube Video Downloader</span>
-              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">How to save supported YouTube videos</span>
+            <router-link :to="localizedPath('/youtube-video-downloader')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('YouTube Video Downloader') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('How to save supported YouTube videos') }}</span>
             </router-link>
-            <router-link to="/tiktok-video-downloader" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
-              <span class="font-semibold text-gray-800 dark:text-white">TikTok Video Downloader</span>
-              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">How to save supported TikTok videos</span>
+            <router-link :to="localizedPath('/tiktok-video-downloader')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('TikTok Video Downloader') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('How to save supported TikTok videos') }}</span>
             </router-link>
-            <router-link to="/instagram-video-downloader" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
-              <span class="font-semibold text-gray-800 dark:text-white">Instagram Video Downloader</span>
-              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">How to save supported Reels and videos</span>
+            <router-link :to="localizedPath('/instagram-video-downloader')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('Instagram Video Downloader') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('How to save supported Reels and videos') }}</span>
             </router-link>
-            <router-link to="/download-youtube-video" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
-              <span class="font-semibold text-gray-800 dark:text-white">Download YouTube Video</span>
-              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">Save a YouTube video as MP4, in HD when available</span>
+            <router-link :to="localizedPath('/download-youtube-video')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('Download YouTube Video') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('Save a YouTube video as MP4, in HD when available') }}</span>
             </router-link>
-            <router-link to="/tiktok-no-watermark" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
-              <span class="font-semibold text-gray-800 dark:text-white">TikTok No Watermark Downloader</span>
-              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">Check the formats available for a TikTok video first</span>
+            <router-link :to="localizedPath('/tiktok-no-watermark')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('TikTok No Watermark Downloader') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('Check the formats available for a TikTok video first') }}</span>
             </router-link>
-            <router-link to="/youtube-shipin-xiazai" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
-              <span class="font-semibold text-gray-800 dark:text-white">YouTube视频下载</span>
-              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">免费在线下载 YouTube 视频，支持 MP4</span>
+            <router-link :to="localizedPath('/video-downloader-no-watermark')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('Video Downloader No Watermark') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('Check source formats across platforms') }}</span>
+            </router-link>
+            <router-link :to="localizedPath('/tiktok-video-download-no-watermark')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('TikTok Video Download No Watermark') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('From the TikTok share link to the saved file') }}</span>
             </router-link>
           </div>
         </section>
@@ -48,28 +52,28 @@
         <div class="space-y-8">
           <!-- 当前支持的平台 -->
           <div>
-            <h2 class="text-2xl font-semibold text-gray-800 dark:text-white mb-6">Currently Supported</h2>
+            <h2 class="text-2xl font-semibold text-gray-800 dark:text-white mb-6">{{ t('Currently Supported') }}</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
               <div v-for="platform in platforms" :key="platform.name" 
                class="flex flex-col items-center p-4 rounded-xl backdrop-blur-sm border border-white/5
                       hover:bg-[#f32b2b]/10 transition-all duration-300 group">
             <Icon :icon="platform.icon" class="w-10 h-10 mb-2 text-gray-600 dark:text-gray-300 group-hover:text-[#f32b2b] transition-colors" />
-            <span class="text-sm font-medium text-center text-gray-600 dark:text-gray-300 group-hover:text-[#f32b2b] transition-colors">{{ platform.name }}</span>
+            <span class="text-sm font-medium text-center text-gray-600 dark:text-gray-300 group-hover:text-[#f32b2b] transition-colors">{{ t(platform.name) }}</span>
           </div>
             </div>
           </div>
 
           <!-- 即将支持的平台 -->
           <div class="mt-12">
-            <h2 class="text-2xl font-semibold text-gray-800 dark:text-white mb-6">Coming Soon</h2>
+            <h2 class="text-2xl font-semibold text-gray-800 dark:text-white mb-6">{{ t('Coming Soon') }}</h2>
             <div class="backdrop-blur-xl bg-white/30 dark:bg-gray-800/30 rounded-xl border border-white/10 dark:border-gray-700/20 p-6">
               <p class="text-gray-600 dark:text-gray-300">
-                We're constantly working to expand our platform support. Stay tuned for updates as we add more platforms to our list.
+                {{ t('We\'re constantly working to expand our platform support. Stay tuned for updates as we add more platforms to our list.') }}
               </p>
               <div class="mt-4 flex flex-wrap gap-3">
                 <span v-for="platform in comingSoon" :key="platform" 
                       class="px-3 py-1 text-sm backdrop-blur-xl bg-white/50 dark:bg-gray-800/50 rounded-full text-gray-600 dark:text-gray-300 border border-white/20 dark:border-gray-700/30">
-                  {{ platform }}
+                  {{ t(platform) }}
                 </span>
               </div>
             </div>
@@ -82,6 +86,7 @@
 </template>
 
 <script setup lang="ts">
+import { t, localizedPath } from '@/i18n'
 import Navigation from '../components/layout/Navigation.vue'
 import BackgroundEffect from '../components/BackgroundEffect.vue'
 import { Icon } from '@iconify/vue'
