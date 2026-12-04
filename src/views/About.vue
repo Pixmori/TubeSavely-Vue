@@ -81,7 +81,7 @@
               {{ t('TubeSavely is designed with a modern modular architecture, providing seamless cross-platform experiences across web, mobile, and backend services:') }}
             </p>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <a href="https://github.com/Cosymentx/tubesavely-vue" target="_blank" rel="noopener noreferrer"
+              <a href="https://github.com/Pixmori/TubeSavely-Vue" target="_blank" rel="noopener noreferrer"
                  class="group p-5 rounded-xl bg-white/30 dark:bg-gray-700/30 border border-white/10 dark:border-gray-600/10 hover:border-[#f32b2b]/40 transition-all hover:shadow-lg flex flex-col justify-between">
                 <div>
                   <div class="w-10 h-10 rounded-lg bg-[#f32b2b]/10 flex items-center justify-center mb-3 text-[#f32b2b] group-hover:scale-110 transition-transform">
@@ -98,7 +98,7 @@
                 </div>
               </a>
 
-              <a href="https://github.com/Cosymentx/TubeSavely" target="_blank" rel="noopener noreferrer"
+              <a href="https://github.com/Pixmori/TubeSavely" target="_blank" rel="noopener noreferrer"
                  class="group p-5 rounded-xl bg-white/30 dark:bg-gray-700/30 border border-white/10 dark:border-gray-600/10 hover:border-[#f32b2b]/40 transition-all hover:shadow-lg flex flex-col justify-between">
                 <div>
                   <div class="w-10 h-10 rounded-lg bg-[#f32b2b]/10 flex items-center justify-center mb-3 text-[#f32b2b] group-hover:scale-110 transition-transform">
@@ -115,7 +115,7 @@
                 </div>
               </a>
 
-              <a href="https://github.com/Cosymentx/TubeSavely-Server" target="_blank" rel="noopener noreferrer"
+              <a href="https://github.com/Pixmori/TubeSavely-Server" target="_blank" rel="noopener noreferrer"
                  class="group p-5 rounded-xl bg-white/30 dark:bg-gray-700/30 border border-white/10 dark:border-gray-600/10 hover:border-[#f32b2b]/40 transition-all hover:shadow-lg flex flex-col justify-between">
                 <div>
                   <div class="w-10 h-10 rounded-lg bg-[#f32b2b]/10 flex items-center justify-center mb-3 text-[#f32b2b] group-hover:scale-110 transition-transform">

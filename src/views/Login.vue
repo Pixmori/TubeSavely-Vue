@@ -3,8 +3,6 @@
     <BackgroundEffect />
 
     <div class="relative flex flex-col items-center justify-center min-h-screen max-w-md mx-auto px-4 py-16">
-      <LanguageSelect class="mb-4 self-end" />
-
       <!-- Logo -->
       <div class="mb-8 text-center">
         <h1 class="text-4xl font-bold text-gray-800 dark:text-white">{{ t('Welcome') }}</h1>
@@ -93,7 +91,6 @@ import { useUserStore } from '../stores/user'
 import { useToastStore } from '../stores/toast'
 import { useThemeStore } from '../stores/theme'
 import BackgroundEffect from '../components/BackgroundEffect.vue'
-import LanguageSelect from '@/components/layout/LanguageSelect.vue'
 import Footer from '../components/layout/Footer.vue'
 import OAuthProcessDialog from '../components/oauth/OAuthProcessDialog.vue'
 import type { UserLogin } from '../types/user'

@@ -1,32 +1,124 @@
 <template>
-  <RouterLink
-    v-if="alternate"
-    :to="{ path: alternate, query: route.query, hash: route.hash }"
-    :lang="alternateLocale"
-    :hreflang="alternateLocale"
-    class="rounded-md border border-gray-200 bg-white/80 px-2 py-1 text-sm text-gray-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"
-    @click="locale = alternateLocale"
-  >
-    {{ alternateLocale === 'en' ? 'English' : '简体中文' }}
-  </RouterLink>
-  <select
-    v-else
-    v-model="locale"
-    :aria-label="t('Language')"
-    class="rounded-md border border-gray-200 bg-white/80 px-2 py-1 text-sm text-gray-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"
-  >
-    <option value="en" lang="en">English</option>
-    <option value="zh-CN" lang="zh-CN">简体中文</option>
-  </select>
+  <div ref="menuRef" class="relative inline-block text-left">
+    <button
+      type="button"
+      :aria-label="t('Language')"
+      :aria-expanded="isOpen"
+      aria-haspopup="menu"
+      class="inline-flex items-center gap-1.5 rounded-full border border-gray-200/80 bg-white/70 px-3 py-1.5 text-sm font-medium text-gray-700 shadow-sm backdrop-blur-md transition-all duration-200 hover:border-[#f32b2b]/40 hover:bg-white hover:text-[#f32b2b] focus:outline-none focus:ring-2 focus:ring-[#f32b2b]/30 dark:border-gray-700/70 dark:bg-gray-800/70 dark:text-gray-200 dark:hover:border-[#f32b2b]/50 dark:hover:bg-gray-800 dark:hover:text-[#f32b2b] cursor-pointer"
+      @click="isOpen = !isOpen"
+    >
+      <Icon icon="ri:global-line" class="h-4 w-4 text-[#f32b2b]" />
+      <span>{{ currentLabel }}</span>
+      <Icon
+        :icon="isOpen ? 'ri:arrow-up-s-line' : 'ri:arrow-down-s-line'"
+        class="h-4 w-4 opacity-60 transition-transform"
+      />
+    </button>
+
+    <Transition
+      enter-active-class="transition duration-150 ease-out"
+      enter-from-class="transform scale-95 opacity-0 -translate-y-1"
+      enter-to-class="transform scale-100 opacity-100 translate-y-0"
+      leave-active-class="transition duration-100 ease-in"
+      leave-from-class="transform scale-100 opacity-100 translate-y-0"
+      leave-to-class="transform scale-95 opacity-0 -translate-y-1"
+    >
+      <div
+        v-if="isOpen"
+        role="menu"
+        class="absolute right-0 z-50 mt-2 w-36 origin-top-right rounded-xl border border-gray-200/70 bg-white/90 p-1 shadow-xl backdrop-blur-xl focus:outline-none dark:border-gray-700/60 dark:bg-gray-900/90"
+      >
+        <template v-for="option in languageOptions" :key="option.value">
+          <RouterLink
+            v-if="alternatePathFor(option.value)"
+            role="menuitem"
+            :to="{ path: alternatePathFor(option.value)!, query: route.query, hash: route.hash }"
+            :lang="option.value"
+            :hreflang="option.value"
+            :class="itemClass(option.value)"
+            @click="selectLanguage(option.value)"
+          >
+            <span>{{ option.label }}</span>
+            <Icon v-if="locale === option.value" icon="ri:check-line" class="h-4 w-4 text-[#f32b2b]" />
+          </RouterLink>
+          <button
+            v-else
+            type="button"
+            role="menuitem"
+            :lang="option.value"
+            :class="itemClass(option.value)"
+            @click="selectLanguage(option.value)"
+          >
+            <span>{{ option.label }}</span>
+            <Icon v-if="locale === option.value" icon="ri:check-line" class="h-4 w-4 text-[#f32b2b]" />
+          </button>
+        </template>
+      </div>
+    </Transition>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { Icon } from '@iconify/vue'
 import { locale, t } from '@/i18n'
-import { getSeoPage } from '@/seo/pages'
+import { getSeoPage, type Locale } from '@/seo/pages'
+
+const languageOptions: { value: Locale; label: string }[] = [
+  { value: 'en', label: 'English' },
+  { value: 'zh-CN', label: '简体中文' },
+]
 
 const route = useRoute()
-const alternateLocale = computed(() => locale.value === 'en' ? 'zh-CN' : 'en')
-const alternate = computed(() => getSeoPage(route.path)?.alternates[alternateLocale.value])
+const isOpen = ref(false)
+const menuRef = ref<HTMLElement | null>(null)
+
+const currentLabel = computed(() => {
+  return languageOptions.find(option => option.value === locale.value)?.label ?? 'English'
+})
+
+const alternatePathFor = (targetLocale: Locale): string | undefined => {
+  if (targetLocale === locale.value) return undefined
+  return getSeoPage(route.path)?.alternates[targetLocale]
+}
+
+const selectLanguage = (targetLocale: Locale) => {
+  locale.value = targetLocale
+  isOpen.value = false
+}
+
+const itemClass = (targetLocale: Locale) => [
+  'flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors cursor-pointer',
+  locale.value === targetLocale
+    ? 'bg-[#f32b2b]/10 font-medium text-[#f32b2b]'
+    : 'text-gray-700 hover:bg-gray-100/80 hover:text-gray-900 dark:text-gray-200 dark:hover:bg-gray-800/80 dark:hover:text-white',
+]
+
+const handleClickOutside = (event: MouseEvent) => {
+  if (menuRef.value && !menuRef.value.contains(event.target as Node)) {
+    isOpen.value = false
+  }
+}
+
+const handleKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') {
+    isOpen.value = false
+  }
+}
+
+watch(() => route.fullPath, () => {
+  isOpen.value = false
+})
+
+onMounted(() => {
+  document.addEventListener('click', handleClickOutside)
+  document.addEventListener('keydown', handleKeydown)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('click', handleClickOutside)
+  document.removeEventListener('keydown', handleKeydown)
+})
 </script>
