@@ -60,9 +60,9 @@ jobs:
           git push "https://gitee.com/raccoonet/TubeSavely-Web.git" FETCH_HEAD:refs/heads/master
 
           if [[ -n "$GITLAB_TOKEN" ]]; then
-            echo "Pushing to GitLab: https://gitlab.com/cosyment/TubeSavely-Web.git"
+            echo "Pushing to GitLab: https://gitlab.com/tubesavely/TubeSavely-Web.git"
             # Keep the existing GitLab master history while mirroring GitHub.
-            git push "https://gitlab.com/cosyment/TubeSavely-Web.git" FETCH_HEAD:refs/heads/github-mirror
+            git push "https://gitlab.com/tubesavely/TubeSavely-Web.git" FETCH_HEAD:refs/heads/github-mirror
           else
             echo "::warning::GITLAB_TOKEN is not configured; GitLab mirror was skipped."
           fi
