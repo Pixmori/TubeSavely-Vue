@@ -21,9 +21,9 @@
           </div>
         </div>
         <h1 class="text-4xl lg:text-5xl font-bold mb-2 lg:mb-3 text-gray-800 dark:text-white">
-          TubeSavely
+          TubeSavely<span class="sr-only"> - {{ t('Free Online Video Downloader') }}</span>
         </h1>
-        <p class="text-base lg:text-lg text-gray-600 dark:text-gray-300">{{ t('Download videos in your preferred format') }}</p>
+        <p class="text-base lg:text-lg text-gray-600 dark:text-gray-300">{{ t('Free online video downloader. Paste a link and save in your preferred format.') }}</p>
       </div>
 
       <!-- Main Input Section -->
@@ -350,7 +350,7 @@
             <Icon icon="ri:shield-star-line" class="w-4 h-4 sm:w-5 sm:h-5 text-[#f32b2b] shrink-0" />
             <span class="font-medium">{{ t('Sign up to download videos') }}</span>
             <div class="flex items-center border-l border-gray-300/50 dark:border-white/20 shrink-0 ml-2">
-              <router-link to="/register"
+              <router-link :to="localizedPath('/register')"
                 class="px-2.5 py-0.5 text-[#f32b2b] hover:bg-[#f32b2b]/10 rounded-lg transition-colors font-medium ml-2">
                 {{ t('Sign up') }}
               </router-link>

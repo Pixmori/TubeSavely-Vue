@@ -33,6 +33,7 @@ try {
   const { getIndexAlternates, renderPage, seoPages, seoTags, siteOrigin } = await server.ssrLoadModule('/src/seo/render.ts')
   assert.equal(new Set(seoPages.map(page => page.path)).size, seoPages.length)
   const pagesByPath = new Map(seoPages.map(page => [page.path, page]))
+  const lastmod = new Date().toISOString().slice(0, 10)
   const sitemap = []
 
   for (const page of seoPages) {
@@ -51,7 +52,7 @@ try {
     const url = new URL(page.path, siteOrigin).href
     const alternates = Object.entries(getIndexAlternates(page))
       .map(([lang, pathname]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${new URL(pathname, siteOrigin).href}" />`)
-    sitemap.push(['  <url>', `    <loc>${url}</loc>`, ...alternates, '  </url>'].join('\n'))
+    sitemap.push(['  <url>', `    <loc>${url}</loc>`, `    <lastmod>${lastmod}</lastmod>`, ...alternates, '  </url>'].join('\n'))
   }
 
   await writeFile(path.join(dist, 'sitemap.xml'), [

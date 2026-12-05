@@ -3,6 +3,8 @@ export default {
   'Free downloads': '免费下载',
   'Video parsing and downloads are free. Sign in to keep your extraction history synced to your account.': '视频解析和下载免费。登录后，提取记录会同步到账户。',
   'Free online video downloader': '免费在线视频下载',
+  'Free Online Video Downloader': '免费在线视频下载',
+  'Free online video downloader. Paste a link and save in your preferred format.': '免费在线视频下载工具，粘贴链接即可按你喜欢的格式保存。',
   'Open TubeSavely': '打开 TubeSavely',
   'View supported platforms': '查看支持的平台',
   'Free to use. Sign in is required before parsing and downloading.': '免费使用。解析和下载前需要登录。',

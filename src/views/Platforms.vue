@@ -54,12 +54,16 @@
           <div>
             <h2 class="text-2xl font-semibold text-gray-800 dark:text-white mb-6">{{ t('Currently Supported') }}</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-              <div v-for="platform in platforms" :key="platform.name" 
-               class="flex flex-col items-center p-4 rounded-xl backdrop-blur-sm border border-white/5
-                      hover:bg-[#f32b2b]/10 transition-all duration-300 group">
-            <Icon :icon="platform.icon" class="w-10 h-10 mb-2 text-gray-600 dark:text-gray-300 group-hover:text-[#f32b2b] transition-colors" />
-            <span class="text-sm font-medium text-center text-gray-600 dark:text-gray-300 group-hover:text-[#f32b2b] transition-colors">{{ t(platform.name) }}</span>
-          </div>
+              <component
+                :is="platform.to ? 'router-link' : 'div'"
+                v-for="platform in platforms"
+                :key="platform.name"
+                v-bind="platform.to ? { to: localizedPath(platform.to) } : {}"
+                class="flex flex-col items-center p-4 rounded-xl backdrop-blur-sm border border-white/5
+                       hover:bg-[#f32b2b]/10 transition-all duration-300 group">
+                <Icon :icon="platform.icon" class="w-10 h-10 mb-2 text-gray-600 dark:text-gray-300 group-hover:text-[#f32b2b] transition-colors" />
+                <span class="text-sm font-medium text-center text-gray-600 dark:text-gray-300 group-hover:text-[#f32b2b] transition-colors">{{ t(platform.name) }}</span>
+              </component>
             </div>
           </div>
 
@@ -92,11 +96,11 @@ import BackgroundEffect from '../components/BackgroundEffect.vue'
 import { Icon } from '@iconify/vue'
 import Footer from '../components/layout/Footer.vue'
 
-const platforms = [
+const platforms: { name: string; icon: string; to?: string }[] = [
   // 主流国际平台
-  { name: 'YouTube', icon: 'mdi:youtube' },
-  { name: 'TikTok', icon: 'ic:baseline-tiktok' },
-  { name: 'Instagram', icon: 'mdi:instagram' },
+  { name: 'YouTube', icon: 'mdi:youtube', to: '/youtube-video-downloader' },
+  { name: 'TikTok', icon: 'ic:baseline-tiktok', to: '/tiktok-video-downloader' },
+  { name: 'Instagram', icon: 'mdi:instagram', to: '/instagram-video-downloader' },
   { name: 'Twitter', icon: 'mdi:twitter' },
   { name: 'Facebook', icon: 'mdi:facebook' },
   { name: 'Twitch', icon: 'mdi:twitch' },

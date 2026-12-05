@@ -48,3 +48,17 @@ it('keeps browse-only Chinese guides reachable without advertising them for inde
   expect(seoTags(en).some(tag => tag.attributes?.hreflang)).toBe(false)
   expect(seoTags(zh).some(tag => tag.attributes?.hreflang)).toBe(false)
 })
+
+it('emits WebApplication schema on home and BreadcrumbList on landing pages', () => {
+  const home = getSeoPage('/')!
+  const homeSchema = seoTags(home).find(tag => tag.name === 'script')
+  expect(homeSchema).toBeDefined()
+  const graph = JSON.parse(homeSchema!.text!)['@graph']
+  expect(graph.some((node: { '@type': string }) => node['@type'] === 'WebSite')).toBe(true)
+  expect(graph.some((node: { '@type': string }) => node['@type'] === 'WebApplication')).toBe(true)
+
+  const landing = getSeoPage('/video-downloader-no-watermark')!
+  const scripts = seoTags(landing).filter(tag => tag.name === 'script').map(tag => JSON.parse(tag.text!))
+  expect(scripts.some(schema => schema['@type'] === 'FAQPage')).toBe(true)
+  expect(scripts.some(schema => schema['@type'] === 'BreadcrumbList')).toBe(true)
+})

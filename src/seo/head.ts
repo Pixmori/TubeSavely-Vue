@@ -38,7 +38,7 @@ export function seoTags(page?: SeoPage): SeoTag[] {
   }
 
   if (page.platform) {
-    const schema = {
+    const faqSchema = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
       mainEntity: landingPages[page.platform].faqs.map(({ question, answer }) => ({
@@ -47,7 +47,50 @@ export function seoTags(page?: SeoPage): SeoTag[] {
         acceptedAnswer: { '@type': 'Answer', text: answer },
       })),
     }
-    tags.push({ name: 'script', attributes: { type: 'application/ld+json' }, text: JSON.stringify(schema) })
+    tags.push({ name: 'script', attributes: { type: 'application/ld+json' }, text: JSON.stringify(faqSchema) })
+
+    const breadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'TubeSavely', item: new URL(page.locale === 'zh-CN' ? '/zh-CN' : '/', siteOrigin).href },
+        { '@type': 'ListItem', position: 2, name: page.locale === 'zh-CN' ? '支持的平台' : 'Supported Platforms', item: new URL(page.locale === 'zh-CN' ? '/zh-CN/platforms' : '/platforms', siteOrigin).href },
+        { '@type': 'ListItem', position: 3, name: landingPages[page.platform].heading, item: url },
+      ],
+    }
+    tags.push({ name: 'script', attributes: { type: 'application/ld+json' }, text: JSON.stringify(breadcrumbSchema) })
+  } else if (page.name === 'home') {
+    const appSchema = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          name: 'TubeSavely',
+          url: siteOrigin,
+          inLanguage: page.locale,
+        },
+        {
+          '@type': 'WebApplication',
+          name: 'TubeSavely',
+          url,
+          applicationCategory: 'MultimediaApplication',
+          operatingSystem: 'Any',
+          description: page.description,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        },
+      ],
+    }
+    tags.push({ name: 'script', attributes: { type: 'application/ld+json' }, text: JSON.stringify(appSchema) })
+  } else if (page.name === 'platforms') {
+    const breadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'TubeSavely', item: new URL(page.locale === 'zh-CN' ? '/zh-CN' : '/', siteOrigin).href },
+        { '@type': 'ListItem', position: 2, name: page.locale === 'zh-CN' ? '支持的平台' : 'Supported Platforms', item: url },
+      ],
+    }
+    tags.push({ name: 'script', attributes: { type: 'application/ld+json' }, text: JSON.stringify(breadcrumbSchema) })
   }
   return tags
 }
